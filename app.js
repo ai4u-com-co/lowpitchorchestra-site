@@ -116,7 +116,7 @@
     FH = h;
     TW = phone() ? Math.max(1600, w * 3.6) : Math.max(2600, w * 1.9);
     // the unit is a share of the free height, so the whole scale fits above the console on any screen
-    const unit = h * (phone() ? 0.10 : 0.125);
+    const unit = h * (phone() ? 0.12 : 0.15);
     const out = {}; for (const k in SCALE) out[k] = Math.round(unit * SCALE[k]); return out;   // heights, px
   }
   function build() {
