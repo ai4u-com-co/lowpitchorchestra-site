@@ -1,38 +1,41 @@
 /* Low Pitch Orchestra — the frieze.
    Layout: one fixed screen. A horizontal band of photographs and client sleeves drifts sideways
-   behind everything; brand + statement top left (difference blend); a console bar along the
+   behind everything, over an out-of-focus garden; a console bar along the
    bottom (now playing · tabs · switches); panels rise from the console as a tray.
    Nothing on this page ever moves or scrolls vertically. */
 
 :root {
-  /* Colour the way NNNN (nnnn.no) uses it: the chrome is neutral grey with pure ink, every hue comes from
-     the photographs, and one saturated accent appears as a flat plane (--pop) behind the service photographs. */
+  /* Three colours, the way NNNN (nnnn.no) uses colour: black, white and one orange (#f53502). The chrome is
+     one of the three, the ink another, and the third is the accent; every other hue comes from the photographs. */
   --paper: #171717;
   --panel-bg: #1c1c1c;
   --ink: #f5f5f5;
   --line: #343434;
   --mute: #949494;
-  --amber: #ffab00;   /* thin marks: the now-playing dot, the active tab, focus */
-  --pop: #ffab00;     /* flat planes */
-  --veil: 28%;   /* how much of the paper colour lies over the garden behind the frieze */
+  --amber: #f53502;   /* thin marks: the now-playing dot, the active tab, focus */
+  --pop: #f53502;     /* flat planes */
+  --veil-ink: var(--paper);   /* the colour of the veil over the garden behind the frieze… */
+  --veil: 28%;                /* …and how much of it */
   color-scheme: dark;
 
   --typo: "Jost", "Futura", "Century Gothic", sans-serif;
-  --serif: "Fraunces", "Cooper BT", Georgia, serif;
   --fs: 13px;
   --lh: 20px;
-  --console: 48px;
+  --console: 88px;   /* a tall bar, the height NNNN gives its header */
   --ease: cubic-bezier(.65, 0, .35, 1);
 }
-:root[data-theme="light"] {
-  /* light: the same greys turned over; the thin marks go a shade deeper for contrast, the plane stays */
-  --paper: #dcdcdc;
-  --panel-bg: #ececec;
+:root[data-theme="orange"] {
+  /* orange: the chrome takes the accent, the ink is black and the planes turn white.
+     The garden keeps its dark veil, so the logo stays white over it. */
+  --paper: #f53502;
+  --panel-bg: #f53502;
   --ink: #000;
-  --line: #cfcfcf;
-  --mute: #6f6f6f;
-  --amber: #b86e00;
-  --veil: 12%;
+  --line: #c72a00;
+  --mute: #4a1000;
+  --amber: #000;
+  --pop: #fff;
+  --veil-ink: #171717;
+  --veil: 28%;
   color-scheme: light;
 }
 
@@ -61,7 +64,7 @@ img { display: block; max-width: 100%; }
 .field::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(color-mix(in srgb, var(--paper) var(--veil), transparent), color-mix(in srgb, var(--paper) var(--veil), transparent)),
+    linear-gradient(color-mix(in srgb, var(--veil-ink) var(--veil), transparent), color-mix(in srgb, var(--veil-ink) var(--veil), transparent)),
     url(assets/bg-garden.jpg) center / cover no-repeat;
 }
 .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
@@ -91,47 +94,14 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
 .work.logo-tile span { display: block; width: 72%; aspect-ratio: 3270 / 1030; background: var(--ink); -webkit-mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; }
 
-/* ---------- masthead: brand + statement ---------- */
-.masthead {
-  position: fixed; top: 0; left: 0; z-index: 5; max-width: 470px;
-  padding: 12px 18px 6px 16px;
-  --fade-r: 64px; --fade-b: 56px;
-  pointer-events: none;
-}
-/* a quiet shade keeps the statement legible over the garden and the photographs that pass behind it;
-   it reaches past the text and fades out, so it never reads as a box */
-.masthead::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--fade-r)) calc(-1 * var(--fade-b)) 0;
-  background: color-mix(in srgb, var(--paper) 68%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent), linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent), linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  transition: background .3s var(--ease);
-}
-.masthead-ink { color: var(--ink); }
-:root[data-theme="light"] .brand img { filter: invert(1); }   /* the logo file is white */
-.brand { display: block; pointer-events: all; width: 190px; margin: 6px 0 18px; }
+/* ---------- brand: the logo alone, top left. No shade, no text; the frieze keeps the top band clear of
+   photographs (see build() in app.js), so the logo always sits on the garden ---------- */
+.brand { position: fixed; top: 20px; left: 22px; z-index: 5; display: block; width: 150px; }
 .brand img { width: 100%; height: auto; display: block; }
-.statement { padding-right: 10px; }
-.statement-scroll { max-height: calc(100dvh - var(--console) - 96px); overflow: hidden; }
-.statement.is-open .statement-scroll { overflow: auto; scrollbar-width: none; pointer-events: all; }
-.statement p { margin: 0 0 18px; pointer-events: all; }
-.statement-lead, .statement-rest-inner > p { font-family: var(--serif); font-variation-settings: "SOFT" 60; font-size: 15px; line-height: 22px; }
-.statement strong { font-family: var(--typo); font-weight: 500; font-size: 12px; letter-spacing: .08em; }
-.statement-more { font-style: italic; line-height: 22px; font-family: var(--serif); }
-.statement-more .when-open { display: none; }
-.statement.is-open .when-closed { display: none; }
-.statement.is-open .when-open { display: inline; }
-.statement-rest { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .35s var(--ease); }
-.statement-rest-inner { min-height: 0; }
-.statement.is-open .statement-rest { grid-template-rows: 1fr; }
-.statement-info { display: flex; gap: 32px; flex-wrap: wrap; }
-.statement-info p { margin: 0 0 14px; }
 
 /* ---------- switches ---------- */
 .switches {
-  position: fixed; right: 16px; bottom: 0; height: var(--console); z-index: 9;
+  position: fixed; right: 28px; bottom: 0; height: var(--console); z-index: 9;
   display: flex; align-items: center; gap: 18px;
 }
 .switch { display: flex; gap: 2px; }
@@ -146,24 +116,30 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .console {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--console); z-index: 8;
   background: var(--panel-bg); border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
-  padding: 0 16px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
+  padding: 0 28px;
   transition: background .3s var(--ease);
 }
 .np { margin: 0; min-width: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
 .np-label { color: var(--mute); font-size: 11px; letter-spacing: .06em; flex: none; }
 .np-label::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px; }
-.np-text { font-family: var(--serif); font-style: italic; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
-.tabs { display: flex; gap: 6px; }
+.np-text { font-style: italic; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+.tabs { display: flex; align-items: center; gap: 14px; }
 .tab {
-  font-size: 14px; line-height: 20px; padding: 6px 12px; min-height: 36px; color: var(--mute);
-  position: relative; transition: color .2s var(--ease);
+  font-size: 13px; line-height: 20px; padding: 12px 14px; min-height: 44px; color: var(--ink);
+  font-weight: 400; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+  position: relative; transition: color .2s var(--ease), background .2s var(--ease);
 }
-.tab:hover { color: var(--ink); }
-.tab[aria-expanded="true"] { color: var(--ink); }
+.tab:hover::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1px; background: var(--ink);
+}
 .tab[aria-expanded="true"]::after {
-  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px; background: var(--amber);
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: var(--amber);
 }
+/* the last item is a solid block, like the reference's call to action */
+.tab[data-panel="contact"] { background: var(--ink); color: var(--panel-bg); padding: 16px 24px; margin-left: 10px; font-weight: 500; }
+.tab[data-panel="contact"]::after { display: none; }
+.tab[data-panel="contact"]:hover, .tab[data-panel="contact"][aria-expanded="true"] { background: var(--pop); color: #000; }
 
 /* ---------- tray ---------- */
 .tray {
@@ -187,14 +163,16 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .row-btn::after { content: "+"; flex: none; color: var(--mute); }
 .row.is-open .row-btn::after { content: "–"; }
 .row-btn:hover span { text-decoration: underline; }
-.row-text { margin: 0; max-width: 60ch; font-family: var(--serif); font-size: 15px; line-height: 22px; display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease); }
+.row-text { margin: 0; max-width: 60ch; font-size: 15px; line-height: 22px; display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease); }
 .row-text > span { display: block; min-height: 0; }
 .row.is-open .row-text { grid-template-rows: 1fr; padding-bottom: 14px; }
 /* clients: a grid of big sleeves */
-.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 20px; }
+.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 18px; }
 .sleeve { display: grid; gap: 8px; font-size: 14px; line-height: 18px; }
 .sleeve img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); transition: transform .35s var(--ease); }
 .sleeve:hover img { transform: scale(1.02); }
+/* on orange a red or orange sleeve would melt into the panel: a hairline keeps its edge */
+:root[data-theme="orange"] .sleeve img { outline: 1px solid rgba(0, 0, 0, .3); outline-offset: -1px; }
 .sleeve:hover span { text-decoration: underline; }
 .row.is-current > .row-btn span::before, .sleeve.is-current span::before {
   content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px;
@@ -206,9 +184,13 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 .panel-foot a:hover { text-decoration: none; background: var(--pop); color: #000; }
+.about { max-width: 64ch; }
+.about p { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--mute); }
+.about .about-lead { font-size: 21px; line-height: 31px; font-weight: 300; color: var(--ink); margin-bottom: 26px; }
+.about strong { font-weight: 500; font-size: .62em; letter-spacing: .1em; }
 .contact p { margin: 0 0 20px; }
 .contact a { font-size: 16px; }
-.contact-note { color: var(--mute); font-style: italic; font-family: var(--serif); font-size: 15px; }
+.contact-note { color: var(--mute); font-style: italic; font-size: 15px; }
 
 /* ---------- cursor ---------- */
 .cursor {
@@ -223,39 +205,59 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .work, .work img, .tray, .row-text, .statement-rest, .cursor, body, .console { transition: none !important; animation: none !important; }
+  .work, .work img, .tray, .row-text, .cursor, body, .console { transition: none !important; animation: none !important; }
+}
+
+/* ---------- tablet (768–999): the now-playing line steps aside so the menu and the switches both fit ---------- */
+@media (max-width: 999px) {
+  .console { grid-template-columns: 1fr; justify-items: start; padding: 0 20px; }
+  .np { display: none; }
+  .switches { right: 20px; gap: 10px; }
+  .tabs { gap: 4px; }
+  .tab { font-size: 12px; letter-spacing: .12em; padding: 12px 9px; }
+  .tab::after { left: 9px !important; right: 9px !important; }
+  .tab[data-panel="contact"] { padding: 14px 18px; margin-left: 8px; }
 }
 
 /* ---------- phone / narrow (<768) ---------- */
 @media (max-width: 767px) {
-  :root { --console: 56px; }
-  .masthead { max-width: 100vw; padding: 10px 12px 2px 16px; --fade-r: 0px; --fade-b: 44px; }
+  :root { --console: 76px; }
   .work.pop::before { left: -12px; }
-  .brand { margin-bottom: 10px; }
-  .statement { padding-right: 0; }
-  .statement-scroll { max-height: calc(100dvh - var(--console) - 120px); }
-  .statement-lead, .statement-rest-inner > p { font-size: 14px; line-height: 21px; }
-  .statement { transition: opacity .3s var(--ease); }
-  body.tray-open .statement { opacity: 0; pointer-events: none; }
+  .brand { top: 14px; left: 16px; width: 118px; }
+  .about .about-lead { font-size: 17px; line-height: 25px; margin-bottom: 18px; }
+  .about p { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
 
-  .switches { bottom: auto; top: 10px; right: 12px; height: auto; gap: 10px; z-index: 6; }
+  /* on a phone the switches sit over the garden, so they carry their own chip of chrome */
+  .switches {
+    bottom: auto; top: 10px; right: 12px; height: auto; gap: 8px; z-index: 6;
+    padding: 4px 6px; border-radius: 999px; background: var(--panel-bg); border: 1px solid var(--line);
+    transition: background .3s var(--ease);
+  }
   .switch button { font-size: 11px; padding: 2px 6px; }
 
-  .console { grid-template-columns: 1fr; padding: 0 8px; }
+  .console { grid-template-columns: 1fr; justify-items: stretch; padding: 0 10px; }
   .np { display: none; }
   .tabs { justify-content: space-between; gap: 0; }
-  .tab { flex: 1; text-align: center; min-height: 44px; font-size: 14px; }
+  .tab { flex: 1; text-align: center; min-height: 48px; font-size: 11px; letter-spacing: .1em; padding: 12px 2px; }
+  .tab::after { left: 8px !important; right: 8px !important; }
+  .tab[data-panel="contact"] { padding: 14px 6px; margin-left: 6px; }
 
   .tray { height: min(72dvh, calc(100dvh - var(--console) - 64px)); }
   .tray-inner { padding: 12px 16px 16px; }
-  .sleeves { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
-  .sleeve { font-size: 12px; line-height: 16px; }
-  .brand { width: 140px; margin: 4px 0 12px; }
+  .sleeves { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; }
+  .sleeve { font-size: 11px; line-height: 14px; gap: 6px; }
+
 }
 
 /* short screens (landscape phones, small laptops) keep the rhythm tight */
 @media (max-height: 560px) {
-  .statement-lead, .statement-rest-inner > p { font-size: 13px; line-height: 19px; }
-  .brand { margin-bottom: 6px; }
+  :root { --console: 56px; }
+  .tab { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+  .tab[data-panel="contact"] { padding-top: 9px; padding-bottom: 9px; }
   .tray { height: calc(100dvh - var(--console) - 40px); }
+  .sleeves { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; }
+  .sleeve { font-size: 9px; line-height: 12px; gap: 5px; }
+  .about { max-width: none; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 28px; align-items: start; }
+  .about .about-lead { font-size: 15px; line-height: 21px; grid-row: span 2; margin: 0; }
+  .about p { font-size: 12px; line-height: 17px; margin-bottom: 8px; }
 }

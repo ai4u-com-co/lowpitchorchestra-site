@@ -3,9 +3,8 @@
   const layers = [...field.querySelectorAll('.layer')];
   const tray = document.getElementById('tray');
   const panels = [...tray.querySelectorAll('.panel')];
+  const brand = document.querySelector('.brand');
   const tabs = [...document.querySelectorAll('.console .tab')];
-  const statement = document.getElementById('statement');
-  const moreBtn = document.getElementById('statement-more');
   const npText = document.getElementById('np-text');
   const cursor = document.getElementById('cursor');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,13 +14,13 @@
   /* ---------- copy, in both languages ---------- */
   const I18N = {
     en: {
+      inquiries: 'For inquiries:', phone: 'Phone and WhatsApp:',
       lead: 'believes music is more than background: it’s identity, emotion, and experience. With a reputation for refined taste and creative precision, we specialize in bespoke music curation for brands, spaces, and moments that demand distinction',
       rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
       rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
-      inquiries: 'For inquiries:', phone: 'Phone and WhatsApp:',
-      services: 'Services', clients: 'Clients', contact: 'Contact',
+      services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
-      dark: 'Dark', light: 'Light',
+      dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
       'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad',
       's.sonic': 'Sonic Branding & Identity',
@@ -37,13 +36,13 @@
       about: 'Low Pitch Orchestra',
     },
     es: {
+      inquiries: 'Para consultas:', phone: 'Teléfono y WhatsApp:',
       lead: 'cree que la música es más que un fondo: es identidad, emoción y experiencia. Con una reputación de gusto refinado y precisión creativa, nos especializamos en curaduría musical a la medida para marcas, espacios y momentos que exigen distinción',
       rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
       rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
-      inquiries: 'Para consultas:', phone: 'Teléfono y WhatsApp:',
-      services: 'Servicios', clients: 'Clientes', contact: 'Contacto',
+      services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
-      dark: 'Oscuro', light: 'Claro',
+      dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
       'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia',
       's.sonic': 'Identidad y branding sonoro',
@@ -77,12 +76,12 @@
 
   /* ---------- theme ---------- */
   function applyTheme(name) {
-    if (name === 'light') document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
+    if (name === 'orange') document.documentElement.setAttribute('data-theme', name); else document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('#switch-theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === name)));
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'light' ? '#dcdcdc' : '#171717';
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'orange' ? '#f53502' : '#171717';
   }
   document.querySelectorAll('#switch-theme button').forEach(b => b.addEventListener('click', () => { store.set('lpo-theme', b.dataset.theme); applyTheme(b.dataset.theme); }));
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'orange' ? 'orange' : 'dark');
 
   /* ---------- the works on the frieze. Heights follow a golden-ratio scale (φ = 1.618):
      xl : l : m : s : xs  =  φ³ : φ² : φ : 1 : 1/φ  — big photographs, small marks, nothing in between by accident. ---------- */
@@ -94,15 +93,13 @@
     { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .029, y: .60, caption: 'f.bromeliad' },
     { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
     { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .62, y: .72, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'about',     kind: 'about',   logo: true,                    ar: 1.55, size: 'm',  layer: 0, x: .70, y: .14, caption: 'about' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .66, y: .72, caption: 'Click Clack Hotel, Bogotá' },
     { id: 'vanda-leaf', kind: 'photo',  src: 'assets/fl-vanda-white-leaf.jpg', ar: .5625, size: 'm', layer: 0, x: .83, y: .56, caption: 'f.orchid' },
     { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
     // middle layer
     { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
     { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .2315, y: .30, caption: 'f.orchid' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .46, y: .52, caption: 's.events' },
-    { id: 'carnaval',  kind: 'photo',   src: 'assets/ig-carnaval.jpg', ar: .8,   size: 'm',  layer: 1, x: .59, y: .20, caption: 'Carnaval de Barranquilla' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .50, y: .52, caption: 's.events' },
     { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .73, y: .42, caption: 'f.orchid' },
     // near layer
     { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .185, y: .70, caption: 's.supervision' },
@@ -110,9 +107,8 @@
     { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .39, y: .30, caption: 'f.orchid' },
     { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
     { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'clickclack', kind: 'photo',  src: 'assets/ig-clickclack.jpg', ar: 1,  size: 's',  layer: 2, x: .82, y: .78, caption: 'Click Clack Hotel' },
     { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
-    { id: 'about-b',   kind: 'photo',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
+    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -128,6 +124,8 @@
   function build() {
     const heights = metrics();
     const pad = 24;   // room for the breathing and the tilt
+    // the logo keeps the top band to itself: no photograph ever passes behind it
+    const head = brand ? Math.ceil(brand.getBoundingClientRect().bottom) + 14 : pad;
     layers.forEach((layer, li) => {
       layer.textContent = '';
       for (let dx = -1; dx <= 1; dx++) {
@@ -135,11 +133,11 @@
         tile.className = 'tile';
         tile.style.transform = `translate(${dx * TW}px, 0)`;
         WORKS.filter(w => w.layer === li).forEach(w => {
-          const height = Math.min(heights[w.size], FH - 2 * pad), width = Math.round(height * w.ar);
+          const height = Math.min(heights[w.size], FH - head - pad), width = Math.round(height * w.ar);
           const a = document.createElement(w.kind === 'photo' ? 'div' : 'a');
           a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '') + (w.pop ? ' pop' : '');
           a.dataset.id = w.id;
-          if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'contact');
+          if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'about');
           a.setAttribute('aria-label', captionOf(w));
           a.style.width = width + 'px'; a.style.height = Math.round(height) + 'px';
           const seed = WORKS.indexOf(w);
@@ -147,7 +145,7 @@
           a.style.setProperty('--breathe-delay', (-(seed * 1.7) % 9).toFixed(1) + 's');
           a.style.setProperty('--amp', (5 + (seed % 4) * 3) + 'px');
           a.style.left = Math.round(w.x * TW) + 'px';
-          a.style.top = Math.round(Math.max(pad, Math.min(w.y * FH, FH - height - pad))) + 'px';
+          a.style.top = Math.round(Math.max(head, Math.min(w.y * FH, FH - height - pad))) + 'px';
           if (w.logo) { a.appendChild(document.createElement('span')); }
           else {
             const img = document.createElement('img');
@@ -230,7 +228,7 @@
   field.addEventListener('pointercancel', endDrag);
   // the wheel moves the frieze sideways; the page itself never scrolls
   window.addEventListener('wheel', e => {
-    if (e.target.closest('.tray, .statement.is-open')) return;
+    if (e.target.closest('.tray')) return;
     e.preventDefault();
     x -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
   }, { passive: false });
@@ -248,7 +246,8 @@
     else history.replaceState(null, '', location.pathname + location.search);
   }
   tabs.forEach(b => b.addEventListener('click', () => openPanel(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panel)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { openPanel(null); setStatement(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openPanel(null); });
+  if (brand) brand.addEventListener('click', e => { e.preventDefault(); openPanel(null); });
 
   const serviceRows = [...document.querySelectorAll('#service-rows .row')];
   serviceRows.forEach(r => {
@@ -273,20 +272,13 @@
   function openFor(w) {
     if (w.kind === 'service') { openPanel('services'); setRow(w.id, true); }
     else if (w.kind === 'client') { openPanel('clients'); clientRows.forEach(c => c.classList.toggle('is-current', c.dataset.id === w.id)); }
-    else if (w.kind === 'about') { openPanel('contact'); }
+    else if (w.kind === 'about') { openPanel('about'); }
   }
-
-  /* ---------- statement ---------- */
-  function setStatement(open) {
-    statement.classList.toggle('is-open', open);
-    moreBtn.setAttribute('aria-expanded', String(open));
-  }
-  moreBtn.addEventListener('click', () => setStatement(!statement.classList.contains('is-open')));
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();
   if (!reduce) requestAnimationFrame(tick);
   const hash = location.hash.replace('#', '');
-  if (['services', 'clients', 'contact'].includes(hash)) openPanel(hash);
+  if (['services', 'clients', 'about', 'contact'].includes(hash)) openPanel(hash);
   let rw; window.addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => { build(); render(); }, 150); });
 })();
