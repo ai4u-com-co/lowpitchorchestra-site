@@ -22,7 +22,8 @@
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
-      'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad',
+      'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad', 'f.hibiscus': 'Hibiscus', 'f.hydrangea': 'Hydrangea',
+      'p.turntable': 'Turntable', 'p.tapes': 'Tapes and records', 'p.speaker': 'Loudspeaker', 'p.booth': 'The booth', 'p.console': 'Console',
       's.sonic': 'Sonic Branding & Identity',
       's.sonic.text': 'We collaborate with forward-thinking brands to craft a unique and lasting audio signature. From subtle ambient moods to bold musical statements, our sonic branding is tailored to express your essence across all touchpoints: physical, digital, and experiential.',
       's.consult': 'Creative Consultation & Sound Strategy',
@@ -44,7 +45,8 @@
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
-      'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia',
+      'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia', 'f.hibiscus': 'Hibisco', 'f.hydrangea': 'Hortensia',
+      'p.turntable': 'Tornamesa', 'p.tapes': 'Casetes y discos', 'p.speaker': 'Parlante', 'p.booth': 'La cabina', 'p.console': 'Consola',
       's.sonic': 'Identidad y branding sonoro',
       's.sonic.text': 'Colaboramos con marcas visionarias para crear una firma sonora única y duradera. De atmósferas sutiles a declaraciones musicales contundentes, nuestro branding sonoro se diseña para expresar tu esencia en todos los puntos de contacto: físicos, digitales y experienciales.',
       's.consult': 'Consultoría creativa y estrategia de sonido',
@@ -90,24 +92,32 @@
   // ar = width / height; x is a fraction of the band, y a fraction of the free height
   const WORKS = [
     // far layer
-    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .029, y: .60, caption: 'f.bromeliad' },
-    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
-    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .66, y: .72, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
+    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .0193, y: .60, caption: 'f.bromeliad' },
+    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .2267, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
+    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .3133, y: .08, caption: 's.playlists' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .44, y: .72, caption: 'Click Clack Hotel, Bogotá' },
+    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .62, y: .12, caption: 'Paradisco, bar de escucha' },
+    { id: 'console',   kind: 'photo',   src: 'assets/ph-console.jpg', ar: .5625, size: 'm', layer: 0, x: .685, y: .08, caption: 'p.console' },
+    { id: 'booth',     kind: 'photo',   src: 'assets/ph-booth.jpg', ar: .5627, size: 'l', layer: 0, x: .835, y: .46, caption: 'p.booth' },
+    { id: 'hydrangea', kind: 'photo',   src: 'assets/fl-hydrangea.jpg', ar: .5616, size: 'm', layer: 0, x: .93, y: .10, caption: 'f.hydrangea' },
     // middle layer
-    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
-    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .2315, y: .30, caption: 'f.orchid' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .50, y: .52, caption: 's.events' },
-    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .73, y: .42, caption: 'f.orchid' },
+    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .058, y: .16, pop: true, caption: 's.sonic' },
+    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .1543, y: .30, caption: 'f.orchid' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .3333, y: .52, caption: 's.events' },
+    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .4867, y: .42, caption: 'f.orchid' },
+    { id: 'turntable', kind: 'photo',   src: 'assets/ph-turntable.jpg', ar: .5627, size: 'xl', layer: 1, x: .725, y: .20, caption: 'p.turntable' },
+    { id: 'speaker',   kind: 'photo',   src: 'assets/ph-speaker.jpg', ar: .75, size: 'xl', layer: 1, x: .865, y: .28, caption: 'p.speaker' },
     // near layer
-    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .185, y: .70, caption: 's.supervision' },
-    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .333, y: .66, caption: 'Bambino, Paris' },
-    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .39, y: .30, caption: 'f.orchid' },
-    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
-    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
-    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
+    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .1233, y: .70, caption: 's.supervision' },
+    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .222, y: .66, caption: 'Bambino, Paris' },
+    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .26, y: .30, caption: 'f.orchid' },
+    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .3467, y: .08, pop: true, caption: 's.consult' },
+    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .4533, y: .28, caption: 'Boavista Social Club, Lisbon' },
+    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .5733, y: .30, caption: 'Super Rayo' },
+    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .64, y: .12, caption: 'about' },
+    { id: 'hibiscus-red', kind: 'photo', src: 'assets/fl-hibiscus-red.jpg', ar: .5616, size: 'm', layer: 2, x: .70, y: .66, caption: 'f.hibiscus' },
+    { id: 'hibiscus-orange', kind: 'photo', src: 'assets/fl-hibiscus-orange.jpg', ar: .5616, size: 'l', layer: 2, x: .79, y: .50, caption: 'f.hibiscus' },
+    { id: 'tapes',     kind: 'photo',   src: 'assets/ph-tapes.jpg', ar: .5627, size: 'l', layer: 2, x: .955, y: .12, caption: 'p.tapes' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -115,7 +125,7 @@
   function metrics() {
     const w = window.innerWidth, h = field.clientHeight;
     FH = h;
-    TW = phone() ? Math.max(2000, w * 4.6) : Math.max(3300, w * 2.4);
+    TW = phone() ? Math.max(3000, w * 6.9) : Math.max(4950, w * 3.6);
     // the unit is a share of the free height, so the whole scale fits above the console on any screen
     const unit = h * (phone() ? 0.12 : 0.15);
     const out = {}; for (const k in SCALE) out[k] = Math.round(unit * SCALE[k]); return out;   // heights, px
