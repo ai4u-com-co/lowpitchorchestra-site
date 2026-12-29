@@ -94,7 +94,6 @@
     { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
     { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
     { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .66, y: .72, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'vanda-leaf', kind: 'photo',  src: 'assets/fl-vanda-white-leaf.jpg', ar: .5625, size: 'm', layer: 0, x: .83, y: .56, caption: 'f.orchid' },
     { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
     // middle layer
     { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
