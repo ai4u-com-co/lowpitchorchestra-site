@@ -125,9 +125,9 @@
   function metrics() {
     const w = window.innerWidth, h = field.clientHeight;
     FH = h;
-    TW = phone() ? Math.max(3000, w * 6.9) : Math.max(4950, w * 3.6);
+    TW = phone() ? Math.max(3600, w * 8.3) : Math.max(6600, w * 4.8);
     // the unit is a share of the free height, so the whole scale fits above the console on any screen
-    const unit = h * (phone() ? 0.12 : 0.15);
+    const unit = h * (phone() ? 0.145 : 0.20);
     const out = {}; for (const k in SCALE) out[k] = Math.round(unit * SCALE[k]); return out;   // heights, px
   }
   function build() {
