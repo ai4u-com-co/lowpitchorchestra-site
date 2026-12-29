@@ -23,6 +23,10 @@ Sin sesión de Spotify suenan muestras de 30 segundos: es una regla de Spotify, 
 **Al compartir el enlace** (WhatsApp y demás) sale `assets/brand/og-cover-orange.jpg`: el logo negro sobre
 el naranja `#f53502`, 1200×630. `assets/brand/lpo-logo-on-orange.png` es el mismo logo en cuadrado, para usar suelto.
 
+**Versión de prueba «Polaroid».** Añadiendo `?polaroid` a la dirección, las fotos del friso se ven como
+copias instantáneas: marco de papel con el pie ancho, un giro leve y un tono cálido y desteñido. Sin ese
+añadido el sitio es el de siempre. Es una prueba para decidir; si se adopta, pasa a ser el aspecto normal.
+
 **Tema.** El naranja es el predeterminado; el negro queda para quien lo elija en el conmutador (se recuerda
 en ese navegador).
 

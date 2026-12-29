@@ -154,6 +154,9 @@
           a.style.setProperty('--breathe', (7 + (seed % 5) * 1.3).toFixed(1) + 's');
           a.style.setProperty('--breathe-delay', (-(seed * 1.7) % 9).toFixed(1) + 's');
           a.style.setProperty('--amp', (5 + (seed % 4) * 3) + 'px');
+          // for the instant-print look: the frame is a share of the print's own width, and no two prints lie at the same angle
+          a.style.setProperty('--w', width + 'px');
+          a.style.setProperty('--tilt', ((((seed * 37) % 7) - 3) * 0.9).toFixed(1) + 'deg');
           a.style.left = Math.round(w.x * TW) + 'px';
           a.style.top = Math.round(Math.max(head, Math.min(w.y * FH, FH - height - pad))) + 'px';
           if (w.logo) { a.appendChild(document.createElement('span')); }

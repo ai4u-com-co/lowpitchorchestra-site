@@ -85,6 +85,27 @@ body.tray-open .work { filter: brightness(.5) saturate(.8); animation-play-state
 body.tray-open .work img { transform: scale(.94); }
 body.tray-open .work.is-lit { filter: none; }
 body.tray-open .work.is-lit img { transform: scale(1); }
+/* ---------- a look on trial (…/?polaroid): the photographs as instant prints. Each keeps its place and its
+   outer size; inside, a paper frame (wider at the foot, as on the real thing) holds the picture, which takes a
+   faded, warm tone. Every print lies at its own slight angle and straightens when the pointer is on it. ---------- */
+.polaroid .work {
+  box-sizing: border-box; background: #f3efe6;
+  padding: calc(var(--w, 200px) * .055) calc(var(--w, 200px) * .055) calc(var(--w, 200px) * .2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px rgba(0, 0, 0, .38);
+  rotate: var(--tilt, 0deg);
+  transition: transform .7s var(--ease), filter .6s var(--ease), rotate .5s var(--ease), box-shadow .5s var(--ease);
+}
+.polaroid .work img { filter: sepia(.24) saturate(.86) contrast(.93) brightness(1.05); outline: 1px solid rgba(0, 0, 0, .1); outline-offset: -1px; }
+/* the fade of an old print: warm in the lights, a little milky in the darks */
+.polaroid .work::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(var(--w, 200px) * .055); right: calc(var(--w, 200px) * .055); top: calc(var(--w, 200px) * .055); bottom: calc(var(--w, 200px) * .2);
+  background: linear-gradient(160deg, rgba(255, 226, 180, .2), rgba(255, 190, 150, .06) 55%, rgba(90, 110, 150, .12));
+  mix-blend-mode: screen;
+}
+/* lit, a print straightens and lifts off the table; it does not grow, so it never leaves its band */
+.polaroid .work.is-lit { rotate: 0deg; z-index: 2; box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 26px 52px rgba(0, 0, 0, .5); }
+.polaroid .work.is-lit img, .polaroid body.tray-open .work img, .polaroid body.tray-open .work.is-lit img { transform: none; }
 /* the studio's own sleeve: the logo on a tile, drawn through a mask so it follows the theme */
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
 .work.logo-tile span { display: block; width: 72%; aspect-ratio: 3270 / 1030; background: var(--ink); -webkit-mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; }

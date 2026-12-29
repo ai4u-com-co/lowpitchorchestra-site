@@ -38,6 +38,8 @@
       // orange is the default; black only for a visitor who chose it
       var t = null; try { t = localStorage.getItem('lpo-theme'); } catch (e) {}
       if (t !== 'dark') document.documentElement.setAttribute('data-theme', 'orange');
+      // a look on trial, asked for by address only: the photographs as instant prints (…/?polaroid)
+      if (/[?&]polaroid(?!=0)(?:[=&]|$)/.test(location.search)) document.documentElement.classList.add('polaroid');
       var l = localStorage.getItem('lpo-lang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
       document.documentElement.lang = l;
     } catch (e) {}
