@@ -11,10 +11,13 @@ y paneles que suben como bandeja.
 **Tipografía.** Una sola familia (Jost) y dos tamaños: `--fs-s` para rótulos y `--fs-m` para todo lo
 que se lee. Sin cursivas ni tamaños intermedios. Los cuatro paneles comparten el mismo borde izquierdo.
 
-**Playlist.** «Suena ahora», en la consola, es el botón: al pulsarlo el reproductor de Spotify
-(`PLAYLIST` en `app.js`) ocupa ese lugar dentro de la consola; en tableta y celular queda justo encima
-y el botón está junto a los conmutadores. Hasta ese clic la página no hace ninguna petición a Spotify.
+**Playlist.** En la consola hay un vinilo propio (surcos negros, etiqueta en el color de acento): es el
+botón, y gira mientras suena. «Suena ahora» muestra el nombre de la canción. El reproductor de Spotify
+(`PLAYLIST` en `app.js`) queda sin alterar justo encima de la consola; en tableta y celular el botón
+está junto a los conmutadores. Hasta el primer clic la página no hace ninguna petición a Spotify.
 Sin sesión de Spotify suenan muestras de 30 segundos: es una regla de Spotify, no del sitio.
+La carátula de Spotify NO va en el vinilo: sus normas de diseño piden mostrarla en su forma original,
+sin recortarla ni animarla (https://developer.spotify.com/documentation/design).
 
 - `index.html` — friso (3 capas), logo, conmutadores, bandeja con 4 paneles, consola, reproductor, cursor.
 - `styles.css` — tokens negro/naranja y tipografía en `:root` y `[data-theme="orange"]`, friso, consola,

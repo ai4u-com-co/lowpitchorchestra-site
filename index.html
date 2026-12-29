@@ -140,7 +140,12 @@
 
 <!-- Console: the bottom bar -->
 <nav class="console" aria-label="Sections">
-  <p class="np"><button type="button" class="np-label" id="np-play" data-i18n="np"></button> <span class="np-text" id="np-text"></span></p>
+  <!-- The record: it is the play button, and it turns while the playlist plays -->
+  <div class="np">
+    <button type="button" class="vinyl" id="np-disc" aria-pressed="false"><span class="disc" aria-hidden="true"></span><span class="mark" aria-hidden="true"></span></button>
+    <button type="button" class="np-label" id="np-play" data-i18n="np"></button>
+    <span class="np-text" id="np-text"></span>
+  </div>
   <!-- The playlist: Spotify's own player, fetched only when the visitor asks to listen -->
   <div class="player" id="player"><div id="player-embed"></div></div>
   <div class="tabs">
