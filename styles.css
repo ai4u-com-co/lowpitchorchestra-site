@@ -167,17 +167,12 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .row-text > span { display: block; min-height: 0; }
 .row.is-open .row-text { grid-template-rows: 1fr; padding-bottom: 14px; }
 /* clients: a grid of big sleeves */
-.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 20px; }
+.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 18px; }
 .sleeve { display: grid; gap: 8px; font-size: 14px; line-height: 18px; }
 .sleeve img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); transition: transform .35s var(--ease); }
-/* a client without artwork yet: the name set in type on a plain tile */
-.sleeve-type {
-  aspect-ratio: 1; display: grid; place-items: center; padding: 10%; text-align: center;
-  background: var(--ink); color: var(--panel-bg);
-  font-size: 13px; line-height: 1.35; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
-  transition: transform .35s var(--ease);
-}
-.sleeve:hover img, .sleeve:hover .sleeve-type { transform: scale(1.02); }
+.sleeve:hover img { transform: scale(1.02); }
+/* on orange a red or orange sleeve would melt into the panel: a hairline keeps its edge */
+:root[data-theme="orange"] .sleeve img { outline: 1px solid rgba(0, 0, 0, .3); outline-offset: -1px; }
 .sleeve:hover span { text-decoration: underline; }
 .row.is-current > .row-btn span::before, .sleeve.is-current span::before {
   content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px;
@@ -251,7 +246,7 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   .tray-inner { padding: 12px 16px 16px; }
   .sleeves { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; }
   .sleeve { font-size: 11px; line-height: 14px; gap: 6px; }
-  .sleeve-type { font-size: 9px; letter-spacing: .14em; padding: 6%; }
+
 }
 
 /* short screens (landscape phones, small laptops) keep the rhythm tight */
@@ -260,9 +255,8 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   .tab { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
   .tab[data-panel="contact"] { padding-top: 9px; padding-bottom: 9px; }
   .tray { height: calc(100dvh - var(--console) - 40px); }
-  .sleeves { grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; }
-  .sleeve { font-size: 10px; line-height: 13px; gap: 5px; }
-  .sleeve-type { font-size: 7px; letter-spacing: .1em; padding: 4%; }
+  .sleeves { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; }
+  .sleeve { font-size: 9px; line-height: 12px; gap: 5px; }
   .about { max-width: none; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 28px; align-items: start; }
   .about .about-lead { font-size: 15px; line-height: 21px; grid-row: span 2; margin: 0; }
   .about p { font-size: 12px; line-height: 17px; margin-bottom: 8px; }
