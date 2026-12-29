@@ -23,6 +23,7 @@
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Dark', light: 'Light',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
+      'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad',
       's.sonic': 'Sonic Branding & Identity',
       's.sonic.text': 'We collaborate with forward-thinking brands to craft a unique and lasting audio signature. From subtle ambient moods to bold musical statements, our sonic branding is tailored to express your essence across all touchpoints: physical, digital, and experiential.',
       's.consult': 'Creative Consultation & Sound Strategy',
@@ -44,6 +45,7 @@
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Oscuro', light: 'Claro',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
+      'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia',
       's.sonic': 'Identidad y branding sonoro',
       's.sonic.text': 'Colaboramos con marcas visionarias para crear una firma sonora única y duradera. De atmósferas sutiles a declaraciones musicales contundentes, nuestro branding sonoro se diseña para expresar tu esencia en todos los puntos de contacto: físicos, digitales y experienciales.',
       's.consult': 'Consultoría creativa y estrategia de sonido',
@@ -77,7 +79,7 @@
   function applyTheme(name) {
     if (name === 'light') document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('#switch-theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === name)));
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'light' ? '#efe8dc' : '#161311';
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'light' ? '#dcdcdc' : '#171717';
   }
   document.querySelectorAll('#switch-theme button').forEach(b => b.addEventListener('click', () => { store.set('lpo-theme', b.dataset.theme); applyTheme(b.dataset.theme); }));
   applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
@@ -89,24 +91,28 @@
   // ar = width / height; x is a fraction of the band, y a fraction of the free height
   const WORKS = [
     // far layer
-    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .02, y: .06, caption: 's.playlists' },
-    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .30, y: .62, caption: 'Tokyo Music Bar, Mexico City' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .50, y: .12, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'about',     kind: 'about',   logo: true,                    ar: 1.55, size: 'm',  layer: 0, x: .64, y: .70, caption: 'about' },
-    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .84, y: .08, caption: 'Paradisco, bar de escucha' },
+    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .029, y: .60, caption: 'f.bromeliad' },
+    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
+    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .62, y: .72, caption: 'Click Clack Hotel, Bogotá' },
+    { id: 'about',     kind: 'about',   logo: true,                    ar: 1.55, size: 'm',  layer: 0, x: .70, y: .14, caption: 'about' },
+    { id: 'vanda-leaf', kind: 'photo',  src: 'assets/fl-vanda-white-leaf.jpg', ar: .5625, size: 'm', layer: 0, x: .83, y: .56, caption: 'f.orchid' },
+    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
     // middle layer
-    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .10, y: .14, caption: 's.sonic' },
-    { id: 'atmosphere', kind: 'photo',  src: 'assets/ig-atmosphere.jpg', ar: 1,  size: 'l',  layer: 1, x: .42, y: .40, caption: 'Atmosphere, Medellín' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .72, y: .18, caption: 's.events' },
-    { id: 'carnaval',  kind: 'photo',   src: 'assets/ig-carnaval.jpg', ar: .8,   size: 'm',  layer: 1, x: .92, y: .58, caption: 'Carnaval de Barranquilla' },
+    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
+    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .2315, y: .30, caption: 'f.orchid' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .46, y: .52, caption: 's.events' },
+    { id: 'carnaval',  kind: 'photo',   src: 'assets/ig-carnaval.jpg', ar: .8,   size: 'm',  layer: 1, x: .59, y: .20, caption: 'Carnaval de Barranquilla' },
+    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .73, y: .42, caption: 'f.orchid' },
     // near layer
-    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .24, y: .04, caption: 's.consult' },
-    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .56, y: .20, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .82, y: .44, caption: 'Super Rayo' },
-    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .06, y: .60, caption: 's.supervision' },
-    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .40, y: .74, caption: 'Bambino, Paris' },
-    { id: 'clickclack', kind: 'photo',  src: 'assets/ig-clickclack.jpg', ar: 1,  size: 's',  layer: 2, x: .70, y: .78, caption: 'Click Clack Hotel' },
-    { id: 'about-b',   kind: 'photo',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .10, caption: 'about' },
+    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .185, y: .70, caption: 's.supervision' },
+    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .333, y: .66, caption: 'Bambino, Paris' },
+    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .39, y: .30, caption: 'f.orchid' },
+    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
+    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
+    { id: 'clickclack', kind: 'photo',  src: 'assets/ig-clickclack.jpg', ar: 1,  size: 's',  layer: 2, x: .82, y: .78, caption: 'Click Clack Hotel' },
+    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
+    { id: 'about-b',   kind: 'photo',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -114,7 +120,7 @@
   function metrics() {
     const w = window.innerWidth, h = field.clientHeight;
     FH = h;
-    TW = phone() ? Math.max(1600, w * 3.6) : Math.max(2600, w * 1.9);
+    TW = phone() ? Math.max(2000, w * 4.6) : Math.max(3300, w * 2.4);
     // the unit is a share of the free height, so the whole scale fits above the console on any screen
     const unit = h * (phone() ? 0.12 : 0.15);
     const out = {}; for (const k in SCALE) out[k] = Math.round(unit * SCALE[k]); return out;   // heights, px
@@ -131,7 +137,7 @@
         WORKS.filter(w => w.layer === li).forEach(w => {
           const height = Math.min(heights[w.size], FH - 2 * pad), width = Math.round(height * w.ar);
           const a = document.createElement(w.kind === 'photo' ? 'div' : 'a');
-          a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '');
+          a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '') + (w.pop ? ' pop' : '');
           a.dataset.id = w.id;
           if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'contact');
           a.setAttribute('aria-label', captionOf(w));
@@ -211,6 +217,7 @@
     const dx = e.clientX - start.x;
     if (Math.abs(dx) > 6) dragged = true;
     const last = x; x = start.px + dx; vel = x - last;
+    if (reduce) render();   // no animation loop under reduced motion, so the drag paints itself
   });
   const endDrag = e => {
     if (!dragging) return;
