@@ -221,11 +221,9 @@ body.is-playing .play-m .mark::before { margin-left: 0; clip-path: polygon(0 0, 
 /* about: the statement on the left, the portrait on the right; one size of type, the lead told apart by its ink */
 .about { display: grid; grid-template-columns: minmax(0, 64ch) minmax(0, 1fr); gap: 48px; align-items: start; }
 .about-photo { justify-self: end; display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.about p { margin: 0 0 20px; color: var(--mute); }
+/* about: one voice. Every paragraph in the same face, weight and ink — nothing set apart */
+.about p { margin: 0 0 20px; color: var(--ink); font-weight: 400; }
 .about p:last-child { margin-bottom: 0; }
-.about .about-lead { color: var(--ink); }
-/* the name reads as part of the sentence: same weight, same spacing, no capitals */
-.about strong { font-weight: inherit; }
 /* contact: three columns on one line, each a small label over its value; the tagline under them */
 .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
 .contact p { margin: 0; }
