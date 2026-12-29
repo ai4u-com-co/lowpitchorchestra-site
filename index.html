@@ -59,11 +59,12 @@
   <div class="switch" id="switch-theme">
     <button type="button" data-theme="dark" aria-pressed="false" data-i18n="dark"></button><button type="button" data-theme="orange" aria-pressed="false" data-i18n="orange"></button>
   </div>
+  <button type="button" class="play-m" id="np-play-m" aria-label="Listen"></button>
 </div>
 
 <!-- Tray: rises from the console -->
 <!-- Brand: the logo alone, top left. The frieze keeps clear of it. -->
-<a class="brand" href="#" aria-label="Low Pitch Orchestra"><img src="assets/brand/lpo-logo-trim-white.png" alt="Low Pitch Orchestra" width="3030" height="789"></a>
+<a class="brand" href="#" aria-label="Low Pitch Orchestra"><img src="assets/brand/lpo-logo-redrawn-white.png" alt="Low Pitch Orchestra" width="3270" height="1030"></a>
 
 <section class="tray" id="tray" aria-hidden="true">
   <div class="tray-inner">
@@ -139,20 +140,16 @@
 
 <!-- Console: the bottom bar -->
 <nav class="console" aria-label="Sections">
+  <p class="np"><button type="button" class="np-label" id="np-play" data-i18n="np"></button> <span class="np-text" id="np-text"></span></p>
+  <!-- The playlist: Spotify's own player, fetched only when the visitor asks to listen -->
+  <div class="player" id="player"><div id="player-embed"></div></div>
   <div class="tabs">
     <button type="button" class="tab" data-panel="services" aria-expanded="false" data-i18n="services"></button>
     <button type="button" class="tab" data-panel="clients" aria-expanded="false" data-i18n="clients"></button>
     <button type="button" class="tab" data-panel="about" aria-expanded="false" data-i18n="aboutus"></button>
     <button type="button" class="tab" data-panel="contact" aria-expanded="false" data-i18n="contact"></button>
   </div>
-  <div class="np">
-    <button type="button" class="np-play" id="np-play" aria-pressed="false"><span class="np-icon" aria-hidden="true"></span><span id="np-play-label"></span></button>
-    <span class="np-text" id="np-text"></span>
-  </div>
 </nav>
-
-<!-- The playlist: Spotify's own player, loaded only when the visitor asks to listen -->
-<div class="player" id="player" aria-hidden="true"><div id="player-embed"></div></div>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 

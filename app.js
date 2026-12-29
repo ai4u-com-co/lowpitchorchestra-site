@@ -19,7 +19,7 @@
       rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
       rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
       services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
-      listen: 'Listen', pause: 'Pause', tagline: 'Curated sound. Elevated atmosphere.',
+      np: 'Now playing', listen: 'Listen to the playlist', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
       'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad', 'f.hibiscus': 'Hibiscus', 'f.hydrangea': 'Hydrangea',
@@ -42,7 +42,7 @@
       rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
       rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
       services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
-      listen: 'Escuchar', pause: 'Pausa', tagline: 'Sonido curado. Atmósfera elevada.',
+      np: 'Suena ahora', listen: 'Escuchar la playlist', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
       'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia', 'f.hibiscus': 'Hibisco', 'f.hydrangea': 'Hortensia',
@@ -72,7 +72,8 @@
     });
     document.querySelectorAll('#switch-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     field.querySelectorAll('.work').forEach(a => { const w = WORKS.find(x => x.id === a.dataset.id); if (w) a.setAttribute('aria-label', captionOf(w)); });
-    paintPlay();
+    npPlay.title = t('listen'); npPlayM.setAttribute('aria-label', t('listen'));
+    setNowPlaying(null);
   }
   document.querySelectorAll('#switch-lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lpo-lang', lang); applyLang(); }));
 
@@ -172,7 +173,7 @@
     });
   }
   function lit(id, on) { field.querySelectorAll(`.work[data-id="${id}"]`).forEach(el => el.classList.toggle('is-lit', on)); }
-  function setNowPlaying(text) { npText.textContent = text || (listening ? PLAYLIST.name : t('tagline')); }
+  function setNowPlaying(text) { npText.textContent = text || t('tagline'); }
 
   /* ---------- motion: horizontal only. A slow drift, steered by the pointer, dragged by touch ---------- */
   let x = 0;
@@ -206,7 +207,7 @@
     cursor.classList.add('is-on');
     if (reduce || phone()) return;
     const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    pointerIn = !e.target.closest('.tray, .console, .switches, .player');   // the chrome does not steer the frieze
+    pointerIn = !e.target.closest('.tray, .console, .switches');   // the chrome does not steer the frieze
     target = -((e.clientX - cx) / cx) * MAX;
     tiltTarget = pointerIn ? -((e.clientY - cy) / cy) * TILT : 0;
   });
@@ -285,45 +286,35 @@
   }
 
   /* ---------- the playlist. Spotify's player is fetched only when the visitor asks to listen: until then the page
-     calls no one. The button says what it will do (listen / pause) and the player stands above the console. ---------- */
+     calls no one. It takes the place of "now playing" in the console; where the console has no room for it
+     (tablet, phone) it stands just above. ---------- */
   const PLAYLIST = { id: '4hIlTLbfmwyYpECdjMjsuy', name: 'Tesh : All In !!' };
   const player = document.getElementById('player');
-  const npPlay = document.getElementById('np-play'), npPlayLabel = document.getElementById('np-play-label');
-  let listening = false, controller = null, asked = false, started = false, plain = false;
-  function paintPlay() {
-    npPlay.setAttribute('aria-pressed', String(listening));
-    npPlayLabel.textContent = t(listening ? 'pause' : 'listen');
-    player.classList.toggle('is-on', listening); player.setAttribute('aria-hidden', String(!listening));
-    setNowPlaying(null);
-  }
+  const npPlay = document.getElementById('np-play'), npPlayM = document.getElementById('np-play-m');
+  let controller = null, asked = false;
   // without Spotify's script the plain player still works; the visitor presses play inside it
   function plainEmbed() {
-    plain = true;
     const f = document.createElement('iframe');
     f.src = 'https://open.spotify.com/embed/playlist/' + PLAYLIST.id; f.title = PLAYLIST.name;
     f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
     player.textContent = ''; player.appendChild(f);
   }
-  function loadPlayer() {
+  function listen() {
+    if (controller) { controller.togglePlay(); return; }
     if (asked) return; asked = true;
+    document.body.classList.add('is-listening');
     window.onSpotifyIframeApiReady = api => {
       api.createController(document.getElementById('player-embed'), { uri: 'spotify:playlist:' + PLAYLIST.id, width: '100%', height: 80 }, c => {
         controller = c;
-        c.addListener('playback_update', () => { started = true; });
-        c.addListener('ready', () => { if (listening) c.play(); });
+        c.addListener('playback_update', e => document.body.classList.toggle('is-playing', !e.data.isPaused));
+        c.addListener('ready', () => c.play());
       });
     };
     const s = document.createElement('script');
     s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; s.onerror = plainEmbed;
     document.head.appendChild(s);
   }
-  npPlay.addEventListener('click', () => {
-    listening = !listening; paintPlay();
-    if (!listening) { if (controller) controller.pause(); else if (plain) player.textContent = ''; return; }
-    if (controller) { if (started) controller.resume(); else controller.play(); }
-    else if (plain) plainEmbed();
-    else loadPlayer();
-  });
+  [npPlay, npPlayM].forEach(b => b.addEventListener('click', listen));
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();
