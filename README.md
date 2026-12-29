@@ -20,7 +20,7 @@ desde nuestro botón (algunos celulares piden tocar dentro del reproductor). En 
 vinilo pequeño junto a los conmutadores. Hasta el primer clic la página no hace ninguna petición a Spotify.
 Sin sesión de Spotify suenan muestras de 30 segundos: es una regla de Spotify, no del sitio.
 
-**Al compartir el enlace** (WhatsApp y demás) sale `assets/brand/og-cover-orange.jpg`: el logo blanco sobre
+**Al compartir el enlace** (WhatsApp y demás) sale `assets/brand/og-cover-orange.jpg`: el logo negro sobre
 el naranja `#f53502`, 1200×630. `assets/brand/lpo-logo-on-orange.png` es el mismo logo en cuadrado, para usar suelto.
 
 **Tema.** El naranja es el predeterminado; el negro queda para quien lo elija en el conmutador (se recuerda
