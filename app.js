@@ -94,15 +94,13 @@
     { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .029, y: .60, caption: 'f.bromeliad' },
     { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
     { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .62, y: .72, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'about',     kind: 'about',   logo: true,                    ar: 1.55, size: 'm',  layer: 0, x: .70, y: .14, caption: 'about' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .66, y: .72, caption: 'Click Clack Hotel, Bogotá' },
     { id: 'vanda-leaf', kind: 'photo',  src: 'assets/fl-vanda-white-leaf.jpg', ar: .5625, size: 'm', layer: 0, x: .83, y: .56, caption: 'f.orchid' },
     { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
     // middle layer
     { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
     { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .2315, y: .30, caption: 'f.orchid' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .46, y: .52, caption: 's.events' },
-    { id: 'carnaval',  kind: 'photo',   src: 'assets/ig-carnaval.jpg', ar: .8,   size: 'm',  layer: 1, x: .59, y: .20, caption: 'Carnaval de Barranquilla' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .50, y: .52, caption: 's.events' },
     { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .73, y: .42, caption: 'f.orchid' },
     // near layer
     { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .185, y: .70, caption: 's.supervision' },
@@ -110,7 +108,6 @@
     { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .39, y: .30, caption: 'f.orchid' },
     { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
     { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'clickclack', kind: 'photo',  src: 'assets/ig-clickclack.jpg', ar: 1,  size: 's',  layer: 2, x: .82, y: .78, caption: 'Click Clack Hotel' },
     { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
     { id: 'about-b',   kind: 'photo',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
   ];
