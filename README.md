@@ -20,6 +20,11 @@ desde nuestro botón (algunos celulares piden tocar dentro del reproductor). En 
 vinilo pequeño junto a los conmutadores. Hasta el primer clic la página no hace ninguna petición a Spotify.
 Sin sesión de Spotify suenan muestras de 30 segundos: es una regla de Spotify, no del sitio.
 
+**Flores.** Las siete flores van juntas en la capa de adelante del friso y solas en ella: así la distancia
+entre una y otra no cambia nunca (cada capa se mueve a su velocidad) y ninguna foto las tapa. Están a pasos
+iguales, un séptimo de la banda entre centros, una arriba y otra abajo (`cx` en `WORKS`). Las fotos ocupan
+las otras dos capas.
+
 **Al compartir el enlace** (WhatsApp y demás) sale `assets/brand/og-cover-orange.jpg`: el logo negro sobre
 el naranja `#f53502`, 1200×630. `assets/brand/lpo-logo-on-orange.png` es el mismo logo en cuadrado, para usar suelto.
 

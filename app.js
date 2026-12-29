@@ -92,33 +92,36 @@
   const SCALE = { xl: Math.pow(PHI, 3), l: Math.pow(PHI, 2), m: Math.pow(PHI, 1.5) };   // the least photograph still takes two fifths of the free height
   // ar = width / height; x is a fraction of the band, y a fraction of the free height
   const WORKS = [
-    // far layer
-    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'l', layer: 0, x: .0193, y: .60, caption: 'f.bromeliad' },
+    // far layer: photographs
+    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 0, x: .058, y: .16, caption: 's.sonic' },
     { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .2267, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
     { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .3133, y: .08, caption: 's.playlists' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'm', layer: 0, x: .44, y: .72, caption: 'Click Clack Hotel, Bogotá' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'm',  layer: 0, x: .44, y: .72, caption: 'Click Clack Hotel, Bogotá' },
     { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 'm',  layer: 0, x: .62, y: .12, caption: 'Paradisco, bar de escucha' },
     { id: 'console',   kind: 'photo',   src: 'assets/ph-console.jpg', ar: .5625, size: 'l', layer: 0, x: .685, y: .08, caption: 'p.console' },
+    { id: 'turntable', kind: 'photo',   src: 'assets/ph-turntable.jpg', ar: .5627, size: 'xl', layer: 0, x: .735, y: .20, caption: 'p.turntable' },
     { id: 'booth',     kind: 'photo',   src: 'assets/ph-booth.jpg', ar: .5627, size: 'l', layer: 0, x: .835, y: .46, caption: 'p.booth' },
-    { id: 'hydrangea', kind: 'photo',   src: 'assets/fl-hydrangea.jpg', ar: .5616, size: 'l', layer: 0, x: .93, y: .10, caption: 'f.hydrangea' },
-    // middle layer
-    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .058, y: .16, caption: 's.sonic' },
-    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .1543, y: .30, caption: 'f.orchid' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .3333, y: .52, caption: 's.events' },
-    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .4867, y: .42, caption: 'f.orchid' },
-    { id: 'turntable', kind: 'photo',   src: 'assets/ph-turntable.jpg', ar: .5627, size: 'xl', layer: 1, x: .725, y: .20, caption: 'p.turntable' },
-    { id: 'speaker',   kind: 'photo',   src: 'assets/ph-speaker.jpg', ar: .75, size: 'xl', layer: 1, x: .865, y: .28, caption: 'p.speaker' },
-    // near layer
-    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .1233, y: .70, caption: 's.supervision' },
-    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .205, y: .66, caption: 'Bambino, Paris' },
-    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .26, y: .30, caption: 'f.orchid' },
-    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .3467, y: .08, caption: 's.consult' },
-    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .4533, y: .28, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .5733, y: .30, caption: 'Super Rayo' },
-    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 'm',  layer: 2, x: .64, y: .12, caption: 'about' },
-    { id: 'hibiscus-red', kind: 'photo', src: 'assets/fl-hibiscus-red.jpg', ar: .5616, size: 'l', layer: 2, x: .70, y: .66, caption: 'f.hibiscus' },
-    { id: 'hibiscus-orange', kind: 'photo', src: 'assets/fl-hibiscus-orange.jpg', ar: .5616, size: 'l', layer: 2, x: .79, y: .50, caption: 'f.hibiscus' },
-    { id: 'tapes',     kind: 'photo',   src: 'assets/ph-tapes.jpg', ar: .5627, size: 'l', layer: 2, x: .955, y: .12, caption: 'p.tapes' },
+    // middle layer: photographs
+    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 1, x: .108, y: .70, caption: 's.supervision' },
+    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 1, x: .205, y: .66, caption: 'Bambino, Paris' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .265, y: .30, caption: 's.events' },
+    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 1, x: .3467, y: .08, caption: 's.consult' },
+    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 1, x: .4533, y: .28, caption: 'Boavista Social Club, Lisbon' },
+    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 1, x: .5733, y: .30, caption: 'Super Rayo' },
+    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 'm',  layer: 1, x: .64, y: .12, caption: 'about' },
+    { id: 'speaker',   kind: 'photo',   src: 'assets/ph-speaker.jpg', ar: .75, size: 'xl', layer: 1, x: .80, y: .28, caption: 'p.speaker' },
+    { id: 'tapes',     kind: 'photo',   src: 'assets/ph-tapes.jpg', ar: .5627, size: 'l', layer: 1, x: .955, y: .12, caption: 'p.tapes' },
+    // near layer: the flowers and nothing else. They share one layer so that the distance between them never
+    // changes (layers move at different speeds), they stand at equal steps along the band, a seventh apart, high
+    // and low by turns, and nothing passes in front of them: a rest between photographs. cx is the centre of the
+    // flower, as a share of the band.
+    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'l', layer: 2, cx: .03 + 0 / 7, y: .60, caption: 'f.bromeliad' },
+    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 2, cx: .03 + 1 / 7, y: .30, caption: 'f.orchid' },
+    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 2, cx: .03 + 2 / 7, y: .10, caption: 'f.orchid' },
+    { id: 'hibiscus-red', kind: 'photo', src: 'assets/fl-hibiscus-red.jpg', ar: .5616, size: 'l', layer: 2, cx: .03 + 3 / 7, y: .60, caption: 'f.hibiscus' },
+    { id: 'hydrangea', kind: 'photo',   src: 'assets/fl-hydrangea.jpg', ar: .5616, size: 'l', layer: 2, cx: .03 + 4 / 7, y: .10, caption: 'f.hydrangea' },
+    { id: 'hibiscus-orange', kind: 'photo', src: 'assets/fl-hibiscus-orange.jpg', ar: .5616, size: 'l', layer: 2, cx: .03 + 5 / 7, y: .60, caption: 'f.hibiscus' },
+    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, cx: .03 + 6 / 7, y: .10, caption: 'f.orchid' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -154,7 +157,7 @@
           a.style.setProperty('--breathe', (7 + (seed % 5) * 1.3).toFixed(1) + 's');
           a.style.setProperty('--breathe-delay', (-(seed * 1.7) % 9).toFixed(1) + 's');
           a.style.setProperty('--amp', (5 + (seed % 4) * 3) + 'px');
-          a.style.left = Math.round(w.x * TW) + 'px';
+          a.style.left = Math.round(w.cx != null ? w.cx * TW - width / 2 : w.x * TW) + 'px';
           a.style.top = Math.round(Math.max(head, Math.min(w.y * FH, FH - height - pad))) + 'px';
           if (w.logo) { a.appendChild(document.createElement('span')); }
           else {
