@@ -19,7 +19,7 @@
       rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
       rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
       services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
-      np: 'Now playing', listen: 'Listen to the playlist', tagline: 'Curated sound. Elevated atmosphere.',
+      np: 'Now playing', listen: 'Listen to the playlist', openin: 'Open in Spotify', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
       'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad', 'f.hibiscus': 'Hibiscus', 'f.hydrangea': 'Hydrangea',
@@ -42,7 +42,7 @@
       rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
       rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
       services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
-      np: 'Suena ahora', listen: 'Escuchar la playlist', tagline: 'Sonido curado. Atmósfera elevada.',
+      np: 'Suena ahora', listen: 'Escuchar la playlist', openin: 'Abrir en Spotify', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
       'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia', 'f.hibiscus': 'Hibisco', 'f.hydrangea': 'Hortensia',
@@ -173,7 +173,14 @@
     });
   }
   function lit(id, on) { field.querySelectorAll(`.work[data-id="${id}"]`).forEach(el => el.classList.toggle('is-lit', on)); }
-  function setNowPlaying(text) { npText.textContent = text || (playing && track ? track : t('tagline')); }
+  // the line beside the record: what the pointer is on, else the song that is playing (a link to it on Spotify), else the tagline
+  function setNowPlaying(text) {
+    npText.textContent = '';
+    if (text || !(playing && track)) { npText.textContent = text || t('tagline'); return; }
+    const a = document.createElement('a');
+    a.textContent = track.title; a.href = track.href; a.target = '_blank'; a.rel = 'noopener'; a.title = t('openin');
+    npText.appendChild(a);
+  }
 
   /* ---------- motion: horizontal only. A slow drift, steered by the pointer, dragged by touch ---------- */
   let x = 0;
@@ -291,31 +298,51 @@
   const PLAYLIST = { id: '4hIlTLbfmwyYpECdjMjsuy', name: 'Tesh : All In !!' };
   const player = document.getElementById('player');
   const npPlay = document.getElementById('np-play'), npPlayM = document.getElementById('np-play-m'), npDisc = document.getElementById('np-disc');
-  let controller = null, asked = false, playing = false, track = '', trackUri = '';
-  const titles = {};
-  // the name of what is playing, asked of Spotify's public oEmbed (it answers any site and needs no key)
+  let controller = null, asked = false, playing = false, track = null, trackUri = '', want = false, guard = 0;
+  const known = {};
+  function showTrack(uri) {
+    track = known[uri];
+    document.body.style.setProperty('--art', track.art ? 'url("' + track.art + '")' : 'none');
+    document.body.classList.toggle('has-art', !!track.art);
+    setNowPlaying(null);
+  }
+  // the name and the cover of what is playing, asked of Spotify's public oEmbed (it answers any site and needs no key)
   function nameOf(uri) {
     if (!uri || uri === trackUri) return; trackUri = uri;
-    if (titles[uri]) { track = titles[uri]; setNowPlaying(null); return; }
+    if (known[uri]) { showTrack(uri); return; }
     fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(uri)).then(r => (r.ok ? r.json() : null)).then(d => {
-      if (!d || !d.title) return; titles[uri] = d.title; if (uri === trackUri) { track = d.title; setNowPlaying(null); }
+      if (!d || !d.title) return;
+      const m = /^spotify:(track|episode|playlist|album):([A-Za-z0-9]+)$/.exec(uri);
+      known[uri] = {
+        title: d.title,
+        href: m ? 'https://open.spotify.com/' + m[1] + '/' + m[2] : 'https://open.spotify.com/playlist/' + PLAYLIST.id,
+        art: /^https:\/\/[\w.\-\/]+$/.test(d.thumbnail_url || '') ? d.thumbnail_url : '',
+      };
+      if (uri === trackUri) showTrack(uri);
     }).catch(() => {});
   }
+  // Spotify's own player comes into view only when the sound would not start from our button
+  function reveal(on) { document.body.classList.toggle('needs-spotify', on); player.inert = !on; }
+  function watch() { clearTimeout(guard); guard = setTimeout(() => { if (want && !playing) reveal(true); }, 6000); }
   function paintPlaying(on) {
     if (on === playing) return; playing = on;
-    document.body.classList.toggle('is-playing', on); npDisc.setAttribute('aria-pressed', String(on)); setNowPlaying(null);
+    document.body.classList.toggle('is-playing', on);
+    [npDisc, npPlayM].forEach(b => b.setAttribute('aria-pressed', String(on)));
+    if (on) reveal(false);
+    setNowPlaying(null);
   }
   // without Spotify's script the plain player still works; the visitor presses play inside it
   function plainEmbed() {
     const f = document.createElement('iframe');
     f.src = 'https://open.spotify.com/embed/playlist/' + PLAYLIST.id; f.title = PLAYLIST.name;
     f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    player.textContent = ''; player.appendChild(f);
+    player.textContent = ''; player.appendChild(f); reveal(true);
   }
   function listen() {
+    want = !playing; watch();
     if (controller) { controller.togglePlay(); return; }
     if (asked) return; asked = true;
-    document.body.classList.add('is-listening');
+    document.body.classList.add('is-listening'); player.inert = true;
     window.onSpotifyIframeApiReady = api => {
       api.createController(document.getElementById('player-embed'), { uri: 'spotify:playlist:' + PLAYLIST.id, width: '100%', height: 80 }, c => {
         controller = c;
