@@ -12,6 +12,7 @@
   --line: #3a312a;
   --mute: #978b7d;
   --amber: #e2a63a;
+  --veil: 28%;   /* how much of the paper colour lies over the garden behind the frieze */
   color-scheme: dark;
 
   --typo: "Jost", "Futura", "Century Gothic", sans-serif;
@@ -29,6 +30,7 @@
   --line: #d6cbba;
   --mute: #7a6f63;
   --amber: #b8771a;
+  --veil: 12%;
   color-scheme: light;
 }
 
@@ -52,20 +54,29 @@ img { display: block; max-width: 100%; }
 
 /* ---------- field (the frieze) ---------- */
 .field { position: absolute; left: 0; right: 0; top: 0; bottom: var(--console); overflow: hidden; z-index: 1; user-select: none; touch-action: pan-y; }
+/* the backdrop: a garden, out of focus (the blur is baked into the file), under a veil of the paper colour.
+   It never moves; the photographs drift in front of it and take their contrast from it. */
+.field::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(color-mix(in srgb, var(--paper) var(--veil), transparent), color-mix(in srgb, var(--paper) var(--veil), transparent)),
+    url(assets/bg-garden.jpg) center / cover no-repeat;
+}
 .layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
 .tile { position: absolute; left: 0; top: 0; height: 100%; }
 .work {
   position: absolute; pointer-events: all; display: block;
   /* each work breathes on its own slow cycle (set per work in JS); the tray makes them step back */
   animation: breathe var(--breathe, 9s) ease-in-out var(--breathe-delay, 0s) infinite alternate;
-  transition: transform .7s var(--ease), opacity .6s var(--ease);
+  transition: transform .7s var(--ease), filter .6s var(--ease);
 }
 .work img { width: 100%; height: auto; display: block; transition: transform .6s var(--ease), opacity .6s var(--ease); }
 .work.is-lit img { transform: scale(1.06); }
 @keyframes breathe { from { translate: 0 calc(var(--amp, 8px) * -1); } to { translate: 0 var(--amp, 8px); } }
-body.tray-open .work { opacity: .55; animation-play-state: paused; }
+/* dimmed, not faded: a see-through photograph would take on the green of the garden */
+body.tray-open .work { filter: brightness(.5) saturate(.8); animation-play-state: paused; }
 body.tray-open .work img { transform: scale(.94); }
-body.tray-open .work.is-lit { opacity: 1; }
+body.tray-open .work.is-lit { filter: none; }
 body.tray-open .work.is-lit img { transform: scale(1); }
 /* the studio's own sleeve: the logo on a tile, drawn through a mask so it follows the theme */
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
@@ -75,12 +86,22 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .masthead {
   position: fixed; top: 0; left: 0; z-index: 5; max-width: 470px;
   padding: 12px 18px 6px 16px;
-  /* a quiet shade keeps the statement legible while big photographs pass behind it */
-  background: color-mix(in srgb, var(--paper) 62%, transparent);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  pointer-events: none; transition: background .3s var(--ease);
+  --fade-r: 64px; --fade-b: 56px;
+  pointer-events: none;
 }
-.masthead-ink { color: #fff; mix-blend-mode: difference; }   /* dark on paper, light over photographs */
+/* a quiet shade keeps the statement legible over the garden and the photographs that pass behind it;
+   it reaches past the text and fades out, so it never reads as a box */
+.masthead::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--fade-r)) calc(-1 * var(--fade-b)) 0;
+  background: color-mix(in srgb, var(--paper) 68%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent), linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - var(--fade-r)), transparent), linear-gradient(to bottom, #000 calc(100% - var(--fade-b)), transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  transition: background .3s var(--ease);
+}
+.masthead-ink { color: var(--ink); }
+:root[data-theme="light"] .brand img { filter: invert(1); }   /* the logo file is white */
 .brand { display: block; pointer-events: all; width: 190px; margin: 6px 0 18px; }
 .brand img { width: 100%; height: auto; display: block; }
 .statement { padding-right: 10px; }
@@ -194,7 +215,7 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 /* ---------- phone / narrow (<768) ---------- */
 @media (max-width: 767px) {
   :root { --console: 56px; }
-  .masthead { max-width: 100vw; padding: 10px 12px 2px 16px; }
+  .masthead { max-width: 100vw; padding: 10px 12px 2px 16px; --fade-r: 0px; --fade-b: 44px; }
   .brand { margin-bottom: 10px; }
   .statement { padding-right: 0; }
   .statement-scroll { max-height: calc(100dvh - var(--console) - 120px); }
