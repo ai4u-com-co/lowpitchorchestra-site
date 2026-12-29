@@ -102,7 +102,7 @@
     { id: 'booth',     kind: 'photo',   src: 'assets/ph-booth.jpg', ar: .5627, size: 'l', layer: 0, x: .835, y: .46, caption: 'p.booth' },
     { id: 'hydrangea', kind: 'photo',   src: 'assets/fl-hydrangea.jpg', ar: .5616, size: 'm', layer: 0, x: .93, y: .10, caption: 'f.hydrangea' },
     // middle layer
-    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .058, y: .16, pop: true, caption: 's.sonic' },
+    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .058, y: .16, caption: 's.sonic' },
     { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .1543, y: .30, caption: 'f.orchid' },
     { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .3333, y: .52, caption: 's.events' },
     { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .4867, y: .42, caption: 'f.orchid' },
@@ -112,7 +112,7 @@
     { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .1233, y: .70, caption: 's.supervision' },
     { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .222, y: .66, caption: 'Bambino, Paris' },
     { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .26, y: .30, caption: 'f.orchid' },
-    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .3467, y: .08, pop: true, caption: 's.consult' },
+    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .3467, y: .08, caption: 's.consult' },
     { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .4533, y: .28, caption: 'Boavista Social Club, Lisbon' },
     { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .5733, y: .30, caption: 'Super Rayo' },
     { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .64, y: .12, caption: 'about' },
@@ -145,7 +145,7 @@
         WORKS.filter(w => w.layer === li).forEach(w => {
           const height = Math.min(heights[w.size], FH - head - pad), width = Math.round(height * w.ar);
           const a = document.createElement(w.kind === 'photo' ? 'div' : 'a');
-          a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '') + (w.pop ? ' pop' : '');
+          a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '');
           a.dataset.id = w.id;
           if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'about');
           a.setAttribute('aria-label', captionOf(w));
