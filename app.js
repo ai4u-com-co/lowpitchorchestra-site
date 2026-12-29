@@ -20,7 +20,7 @@
       rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
       services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
-      dark: 'Dark', light: 'Light',
+      dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
       'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad',
       's.sonic': 'Sonic Branding & Identity',
@@ -42,7 +42,7 @@
       rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
       services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
-      dark: 'Oscuro', light: 'Claro',
+      dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
       'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia',
       's.sonic': 'Identidad y branding sonoro',
@@ -76,12 +76,12 @@
 
   /* ---------- theme ---------- */
   function applyTheme(name) {
-    if (name === 'light') document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
+    if (name === 'orange') document.documentElement.setAttribute('data-theme', name); else document.documentElement.removeAttribute('data-theme');
     document.querySelectorAll('#switch-theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === name)));
-    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'light' ? '#dcdcdc' : '#171717';
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = name === 'orange' ? '#f53502' : '#171717';
   }
   document.querySelectorAll('#switch-theme button').forEach(b => b.addEventListener('click', () => { store.set('lpo-theme', b.dataset.theme); applyTheme(b.dataset.theme); }));
-  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'orange' ? 'orange' : 'dark');
 
   /* ---------- the works on the frieze. Heights follow a golden-ratio scale (φ = 1.618):
      xl : l : m : s : xs  =  φ³ : φ² : φ : 1 : 1/φ  — big photographs, small marks, nothing in between by accident. ---------- */

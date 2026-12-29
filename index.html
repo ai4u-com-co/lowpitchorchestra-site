@@ -35,7 +35,7 @@
   // theme and language before first paint, so nothing flashes
   (function () {
     try {
-      var t = localStorage.getItem('lpo-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      var t = localStorage.getItem('lpo-theme'); if (t === 'orange') document.documentElement.setAttribute('data-theme', t);
       var l = localStorage.getItem('lpo-lang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
       document.documentElement.lang = l;
     } catch (e) {}
@@ -57,7 +57,7 @@
     <button type="button" data-lang="en" aria-pressed="false">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>
   </div>
   <div class="switch" id="switch-theme">
-    <button type="button" data-theme="dark" aria-pressed="false" data-i18n="dark"></button><button type="button" data-theme="light" aria-pressed="false" data-i18n="light"></button>
+    <button type="button" data-theme="dark" aria-pressed="false" data-i18n="dark"></button><button type="button" data-theme="orange" aria-pressed="false" data-i18n="orange"></button>
   </div>
 </div>
 
@@ -105,6 +105,8 @@
         <li class="sleeve" data-id="station"><img src="assets/c-station.jpg" alt=""><span>Station Restaurant</span></li>
         <li class="sleeve" data-id="la-rufina"><img src="assets/c-la-rufina.jpg" alt=""><span>La Rufina</span></li>
         <li class="sleeve" data-id="sambombi"><img src="assets/c-sambombi.jpg" alt=""><span>Sambombi Bistro</span></li>
+        <li class="sleeve" data-id="jardin-nocturno"><div class="sleeve-type" aria-hidden="true">Jardín Nocturno</div><span>Jardín Nocturno</span></li>
+        <li class="sleeve" data-id="velez"><div class="sleeve-type" aria-hidden="true">Vélez</div><span>Vélez</span></li>
       </ul>
       <p class="panel-foot" data-i18n="sectors"></p>
     </div>
