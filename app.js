@@ -3,6 +3,7 @@
   const layers = [...field.querySelectorAll('.layer')];
   const tray = document.getElementById('tray');
   const panels = [...tray.querySelectorAll('.panel')];
+  const brand = document.querySelector('.brand');
   const tabs = [...document.querySelectorAll('.console .tab')];
   const npText = document.getElementById('np-text');
   const cursor = document.getElementById('cursor');
@@ -14,7 +15,10 @@
   const I18N = {
     en: {
       inquiries: 'For inquiries:', phone: 'Phone and WhatsApp:',
-      services: 'Services', clients: 'Clients', contact: 'Contact',
+      lead: 'believes music is more than background: it’s identity, emotion, and experience. With a reputation for refined taste and creative precision, we specialize in bespoke music curation for brands, spaces, and moments that demand distinction',
+      rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
+      rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
+      services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Dark', light: 'Light',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
@@ -33,7 +37,10 @@
     },
     es: {
       inquiries: 'Para consultas:', phone: 'Teléfono y WhatsApp:',
-      services: 'Servicios', clients: 'Clientes', contact: 'Contacto',
+      lead: 'cree que la música es más que un fondo: es identidad, emoción y experiencia. Con una reputación de gusto refinado y precisión creativa, nos especializamos en curaduría musical a la medida para marcas, espacios y momentos que exigen distinción',
+      rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
+      rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
+      services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Oscuro', light: 'Claro',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
@@ -101,7 +108,7 @@
     { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
     { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
     { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
-    { id: 'about-b',   kind: 'photo',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
+    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -117,6 +124,8 @@
   function build() {
     const heights = metrics();
     const pad = 24;   // room for the breathing and the tilt
+    // the logo keeps the top band to itself: no photograph ever passes behind it
+    const head = brand ? Math.ceil(brand.getBoundingClientRect().bottom) + 14 : pad;
     layers.forEach((layer, li) => {
       layer.textContent = '';
       for (let dx = -1; dx <= 1; dx++) {
@@ -124,11 +133,11 @@
         tile.className = 'tile';
         tile.style.transform = `translate(${dx * TW}px, 0)`;
         WORKS.filter(w => w.layer === li).forEach(w => {
-          const height = Math.min(heights[w.size], FH - 2 * pad), width = Math.round(height * w.ar);
+          const height = Math.min(heights[w.size], FH - head - pad), width = Math.round(height * w.ar);
           const a = document.createElement(w.kind === 'photo' ? 'div' : 'a');
           a.className = 'work' + (w.logo ? ' logo-tile' : '') + (w.kind === 'photo' ? ' photo' : '') + (w.pop ? ' pop' : '');
           a.dataset.id = w.id;
-          if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'contact');
+          if (w.kind !== 'photo') a.href = '#' + (w.kind === 'client' ? 'clients' : w.kind === 'service' ? 'services' : 'about');
           a.setAttribute('aria-label', captionOf(w));
           a.style.width = width + 'px'; a.style.height = Math.round(height) + 'px';
           const seed = WORKS.indexOf(w);
@@ -136,7 +145,7 @@
           a.style.setProperty('--breathe-delay', (-(seed * 1.7) % 9).toFixed(1) + 's');
           a.style.setProperty('--amp', (5 + (seed % 4) * 3) + 'px');
           a.style.left = Math.round(w.x * TW) + 'px';
-          a.style.top = Math.round(Math.max(pad, Math.min(w.y * FH, FH - height - pad))) + 'px';
+          a.style.top = Math.round(Math.max(head, Math.min(w.y * FH, FH - height - pad))) + 'px';
           if (w.logo) { a.appendChild(document.createElement('span')); }
           else {
             const img = document.createElement('img');
@@ -238,6 +247,7 @@
   }
   tabs.forEach(b => b.addEventListener('click', () => openPanel(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panel)));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') openPanel(null); });
+  if (brand) brand.addEventListener('click', e => { e.preventDefault(); openPanel(null); });
 
   const serviceRows = [...document.querySelectorAll('#service-rows .row')];
   serviceRows.forEach(r => {
@@ -262,13 +272,13 @@
   function openFor(w) {
     if (w.kind === 'service') { openPanel('services'); setRow(w.id, true); }
     else if (w.kind === 'client') { openPanel('clients'); clientRows.forEach(c => c.classList.toggle('is-current', c.dataset.id === w.id)); }
-    else if (w.kind === 'about') { openPanel('contact'); }
+    else if (w.kind === 'about') { openPanel('about'); }
   }
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();
   if (!reduce) requestAnimationFrame(tick);
   const hash = location.hash.replace('#', '');
-  if (['services', 'clients', 'contact'].includes(hash)) openPanel(hash);
+  if (['services', 'clients', 'about', 'contact'].includes(hash)) openPanel(hash);
   let rw; window.addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => { build(); render(); }, 150); });
 })();

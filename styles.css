@@ -90,6 +90,12 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
 .work.logo-tile span { display: block; width: 72%; aspect-ratio: 3270 / 1030; background: var(--ink); -webkit-mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; }
 
+/* ---------- brand: the logo alone, top left. No shade, no text; the frieze keeps the top band clear of
+   photographs (see build() in app.js), so the logo always sits on the garden ---------- */
+.brand { position: fixed; top: 20px; left: 22px; z-index: 5; display: block; width: 150px; }
+.brand img { width: 100%; height: auto; display: block; }
+:root[data-theme="light"] .brand img { filter: invert(1); }   /* the logo file is white */
+
 /* ---------- switches ---------- */
 .switches {
   position: fixed; right: 16px; bottom: 0; height: var(--console); z-index: 9;
@@ -167,6 +173,10 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 .panel-foot a:hover { text-decoration: none; background: var(--pop); color: #000; }
+.about { max-width: 64ch; }
+.about p { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--mute); }
+.about .about-lead { font-size: 21px; line-height: 31px; font-weight: 300; color: var(--ink); margin-bottom: 26px; }
+.about strong { font-weight: 500; font-size: .62em; letter-spacing: .1em; }
 .contact p { margin: 0 0 20px; }
 .contact a { font-size: 16px; }
 .contact-note { color: var(--mute); font-style: italic; font-size: 15px; }
@@ -191,6 +201,9 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 @media (max-width: 767px) {
   :root { --console: 56px; }
   .work.pop::before { left: -12px; }
+  .brand { top: 14px; left: 16px; width: 118px; }
+  .about .about-lead { font-size: 17px; line-height: 25px; margin-bottom: 18px; }
+  .about p { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
 
   /* on a phone the switches sit over the garden, so they carry their own chip of chrome */
   .switches {
@@ -203,7 +216,7 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   .console { grid-template-columns: 1fr; padding: 0 8px; }
   .np { display: none; }
   .tabs { justify-content: space-between; gap: 0; }
-  .tab { flex: 1; text-align: center; min-height: 44px; font-size: 14px; }
+  .tab { flex: 1; text-align: center; min-height: 44px; font-size: 14px; padding-left: 4px; padding-right: 4px; }
 
   .tray { height: min(72dvh, calc(100dvh - var(--console) - 64px)); }
   .tray-inner { padding: 12px 16px 16px; }
