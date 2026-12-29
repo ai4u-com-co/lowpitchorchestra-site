@@ -24,7 +24,7 @@
 <meta name="twitter:title" content="Low Pitch Orchestra">
 <meta name="twitter:description" content="Curated sound. Elevated atmosphere.">
 <meta name="twitter:image" content="https://ai4u-com-co.github.io/lowpitchorchestra-site/assets/brand/og-cover.jpg">
-<meta name="theme-color" content="#171717">
+<meta name="theme-color" content="#f53502">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,9 @@
   // theme and language before first paint, so nothing flashes
   (function () {
     try {
-      var t = localStorage.getItem('lpo-theme'); if (t === 'orange') document.documentElement.setAttribute('data-theme', t);
+      // orange is the default; black only for a visitor who chose it
+      var t = null; try { t = localStorage.getItem('lpo-theme'); } catch (e) {}
+      if (t !== 'dark') document.documentElement.setAttribute('data-theme', 'orange');
       var l = localStorage.getItem('lpo-lang') || ((navigator.language || 'en').slice(0, 2) === 'es' ? 'es' : 'en');
       document.documentElement.lang = l;
     } catch (e) {}

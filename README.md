@@ -11,13 +11,17 @@ y paneles que suben como bandeja.
 **Tipografía.** Una sola familia (Jost) y dos tamaños: `--fs-s` para rótulos y `--fs-m` para todo lo
 que se lee. Sin cursivas ni tamaños intermedios. Los cuatro paneles comparten el mismo borde izquierdo.
 
-**Playlist.** En la consola hay un vinilo: es el botón, gira mientras suena y su etiqueta lleva la
-carátula de la canción que está sonando. «Suena ahora» muestra el nombre de la canción, enlazado a
-Spotify. El reproductor de Spotify (`PLAYLIST` en `app.js`) hace sonar la música fuera de la vista; solo
-aparece, encima de la consola, si el navegador no deja arrancar el sonido desde nuestro botón (algunos
-celulares piden tocar dentro del reproductor). En tableta y celular hay un vinilo pequeño junto a los
-conmutadores. Hasta el primer clic la página no hace ninguna petición a Spotify. Sin sesión de Spotify
-suenan muestras de 30 segundos: es una regla de Spotify, no del sitio.
+**Playlist.** En la consola hay un vinilo: es el botón y gira mientras suena. Es un disco de imagen: la
+carátula de la canción que está sonando lo llena entero, limpia, dentro de un borde fino de vinilo negro,
+sin nada encima salvo el agujero del eje. La marca de play/pausa va junto a «Suena ahora», que muestra
+siempre el nombre de la canción (no cambia al pasar sobre las fotos) y, al pulsarlo, abre la playlist en Spotify. El reproductor de Spotify (`PLAYLIST` en `app.js`) hace sonar la
+música fuera de la vista; solo aparece, encima de la consola, si el navegador no deja arrancar el sonido
+desde nuestro botón (algunos celulares piden tocar dentro del reproductor). En tableta y celular hay un
+vinilo pequeño junto a los conmutadores. Hasta el primer clic la página no hace ninguna petición a Spotify.
+Sin sesión de Spotify suenan muestras de 30 segundos: es una regla de Spotify, no del sitio.
+
+**Tema.** El naranja es el predeterminado; el negro queda para quien lo elija en el conmutador (se recuerda
+en ese navegador).
 
 - `index.html` — friso (3 capas), logo, conmutadores, bandeja con 4 paneles, consola, reproductor, cursor.
 - `styles.css` — tokens negro/naranja y tipografía en `:root` y `[data-theme="orange"]`, friso, consola,
