@@ -224,8 +224,8 @@ body.is-playing .play-m .mark::before { margin-left: 0; clip-path: polygon(0 0, 
 .about p { margin: 0 0 20px; color: var(--mute); }
 .about p:last-child { margin-bottom: 0; }
 .about .about-lead { color: var(--ink); }
-/* one weight for the whole text: the name is told apart by its capitals alone */
-.about strong { font-weight: inherit; letter-spacing: .04em; }
+/* the name reads as part of the sentence: same weight, same spacing, no capitals */
+.about strong { font-weight: inherit; }
 /* contact: three columns on one line, each a small label over its value; the tagline under them */
 .contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
 .contact p { margin: 0; }
