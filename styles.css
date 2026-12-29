@@ -184,7 +184,9 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 .panel-foot a:hover { text-decoration: none; background: var(--pop); color: #000; }
-.about { max-width: 64ch; }
+/* about: the statement on the left, the portrait on the right */
+.about { display: grid; grid-template-columns: minmax(0, 64ch) minmax(0, 1fr); gap: 48px; align-items: start; }
+.about-photo { justify-self: end; display: block; width: min(100%, 340px); height: auto; aspect-ratio: 1; object-fit: cover; }
 .about p { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--mute); }
 .about .about-lead { font-size: 21px; line-height: 31px; font-weight: 300; color: var(--ink); margin-bottom: 26px; }
 .about strong { font-weight: 500; font-size: .62em; letter-spacing: .1em; }
@@ -224,6 +226,8 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   :root { --console: 76px; }
   .work.pop::before { left: -12px; }
   .brand { top: 14px; left: 16px; width: 118px; }
+  .about { grid-template-columns: 1fr; gap: 14px; }
+  .about-photo { order: -1; justify-self: start; width: 112px; }
   .about .about-lead { font-size: 17px; line-height: 25px; margin-bottom: 18px; }
   .about p { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
 
@@ -257,7 +261,9 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   .tray { height: calc(100dvh - var(--console) - 40px); }
   .sleeves { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; }
   .sleeve { font-size: 9px; line-height: 12px; gap: 5px; }
-  .about { max-width: none; display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 28px; align-items: start; }
+  .about { grid-template-columns: minmax(0, 1fr) 150px; gap: 24px; }
+  .about-photo { order: 0; justify-self: end; width: 150px; }
+  .about-text { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 24px; align-items: start; }
   .about .about-lead { font-size: 15px; line-height: 21px; grid-row: span 2; margin: 0; }
   .about p { font-size: 12px; line-height: 17px; margin-bottom: 8px; }
 }
