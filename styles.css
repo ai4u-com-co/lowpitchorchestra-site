@@ -14,7 +14,7 @@
   --line: #343434;
   --mute: #949494;
   --amber: #f53502;   /* thin marks: the now-playing dot, the active tab, focus */
-  --pop: #f53502;     /* flat planes */
+  --pop: #f53502;     /* flat fills: the label of the record, the hover of the solid buttons */
   --veil-ink: var(--paper);   /* the colour of the veil over the garden behind the frieze… */
   --veil: 28%;                /* …and how much of it */
   color-scheme: dark;
@@ -86,13 +86,6 @@ body.tray-open .work img { transform: scale(.94); }
 body.tray-open .work.is-lit { filter: none; }
 body.tray-open .work.is-lit img { transform: scale(1); }
 /* the studio's own sleeve: the logo on a tile, drawn through a mask so it follows the theme */
-/* the accent, used as NNNN uses it: a flat saturated plane that shows from behind the photograph.
-   Only the two largest service photographs carry it: one plane in view at a time, as in the reference. */
-.work.pop { isolation: isolate; }
-.work.pop::before {
-  content: ""; position: absolute; z-index: -1; left: -20px; top: 8.5%; bottom: 1.5%; width: 50%;
-  background: var(--pop);
-}
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
 .work.logo-tile span { display: block; width: 72%; aspect-ratio: 3270 / 1030; background: var(--ink); -webkit-mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; }
 
@@ -264,7 +257,6 @@ body.is-playing .play-m::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 1
 /* ---------- phone / narrow (<768) ---------- */
 @media (max-width: 767px) {
   :root { --console: 76px; --fs-s: 11px; --fs-m: 14px; --lh-m: 22px; }
-  .work.pop::before { left: -12px; }
   .brand { top: 14px; left: 16px; width: 118px; }
   .about { grid-template-columns: 1fr; gap: 16px; }
   .about-photo { order: -1; justify-self: start; width: 112px; }
