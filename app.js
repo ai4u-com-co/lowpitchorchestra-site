@@ -4,8 +4,6 @@
   const tray = document.getElementById('tray');
   const panels = [...tray.querySelectorAll('.panel')];
   const tabs = [...document.querySelectorAll('.console .tab')];
-  const statement = document.getElementById('statement');
-  const moreBtn = document.getElementById('statement-more');
   const npText = document.getElementById('np-text');
   const cursor = document.getElementById('cursor');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,9 +13,6 @@
   /* ---------- copy, in both languages ---------- */
   const I18N = {
     en: {
-      lead: 'believes music is more than background: it’s identity, emotion, and experience. With a reputation for refined taste and creative precision, we specialize in bespoke music curation for brands, spaces, and moments that demand distinction',
-      rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
-      rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
       inquiries: 'For inquiries:', phone: 'Phone and WhatsApp:',
       services: 'Services', clients: 'Clients', contact: 'Contact',
       np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
@@ -37,9 +32,6 @@
       about: 'Low Pitch Orchestra',
     },
     es: {
-      lead: 'cree que la música es más que un fondo: es identidad, emoción y experiencia. Con una reputación de gusto refinado y precisión creativa, nos especializamos en curaduría musical a la medida para marcas, espacios y momentos que exigen distinción',
-      rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
-      rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
       inquiries: 'Para consultas:', phone: 'Teléfono y WhatsApp:',
       services: 'Servicios', clients: 'Clientes', contact: 'Contacto',
       np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
@@ -227,7 +219,7 @@
   field.addEventListener('pointercancel', endDrag);
   // the wheel moves the frieze sideways; the page itself never scrolls
   window.addEventListener('wheel', e => {
-    if (e.target.closest('.tray, .statement.is-open')) return;
+    if (e.target.closest('.tray')) return;
     e.preventDefault();
     x -= (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
   }, { passive: false });
@@ -245,7 +237,7 @@
     else history.replaceState(null, '', location.pathname + location.search);
   }
   tabs.forEach(b => b.addEventListener('click', () => openPanel(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panel)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { openPanel(null); setStatement(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openPanel(null); });
 
   const serviceRows = [...document.querySelectorAll('#service-rows .row')];
   serviceRows.forEach(r => {
@@ -272,13 +264,6 @@
     else if (w.kind === 'client') { openPanel('clients'); clientRows.forEach(c => c.classList.toggle('is-current', c.dataset.id === w.id)); }
     else if (w.kind === 'about') { openPanel('contact'); }
   }
-
-  /* ---------- statement ---------- */
-  function setStatement(open) {
-    statement.classList.toggle('is-open', open);
-    moreBtn.setAttribute('aria-expanded', String(open));
-  }
-  moreBtn.addEventListener('click', () => setStatement(!statement.classList.contains('is-open')));
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();
