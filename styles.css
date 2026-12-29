@@ -122,18 +122,36 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   padding: 0 28px;
   transition: background .3s var(--ease);
 }
-.np { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
-/* "now playing" is the play button: the mark that was a dot is a triangle, and it starts the playlist */
+.np { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: flex; gap: 10px; align-items: center; white-space: nowrap; overflow: hidden; }
+/* the record. Ours, not Spotify's cover: black grooves and a label in the accent. The disc turns while the
+   playlist plays; a still sheen lies over it, as light does on a real one. The mark on the label says what a
+   press will do (a triangle: play; two bars: pause), so the state never depends on colour or on motion alone. */
+.vinyl { flex: none; position: relative; width: 56px; height: 56px; margin: 4px 6px 4px 4px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
+.vinyl .disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--pop) 0 33%, #0a0a0a 33.5% 36%, transparent 36.5%),
+    repeating-radial-gradient(circle, #0d0d0d 0 1.5px, #232323 1.5px 3px);
+  animation: spin 2.4s linear infinite; animation-play-state: paused;
+}
+/* a short line on the label, off centre: without it a turning disc would look still */
+.vinyl .disc::before { content: ""; position: absolute; left: 50%; top: 21%; width: 12%; height: 3%; margin-left: -6%; background: #000; }
+.vinyl::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .16) 14%, transparent 22% 58%, rgba(255, 255, 255, .12) 64%, transparent 72%); }
+.vinyl .mark { position: absolute; z-index: 2; left: 50%; top: 50%; width: 7px; height: 9px; margin: -4.5px 0 0 -2.5px; background: #000; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+body.is-playing .vinyl .mark { margin-left: -3.5px; clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+.vinyl:hover { box-shadow: 0 0 0 1px var(--ink); }
+body.is-playing .vinyl .disc { animation-play-state: running; }
+@keyframes spin { to { rotate: 360deg; } }
 .np-label { color: var(--mute); font-size: var(--fs-s); letter-spacing: .06em; flex: none; transition: color .2s var(--ease); }
-.np-label::before { content: ""; display: inline-block; width: 8px; height: 10px; background: var(--amber); clip-path: polygon(0 0, 100% 50%, 0 100%); margin-right: 8px; }
 .np-label:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .np-text { overflow: hidden; text-overflow: ellipsis; }
-/* the playlist: Spotify's own bar. It sits inside the console, where "now playing" was, once the visitor asks for it */
-.player { grid-column: 1; grid-row: 1; justify-self: start; width: min(100%, 400px); height: 80px; display: none; }
+/* the playlist itself: Spotify's own bar, unaltered, standing just above the console while it plays */
+.player { position: fixed; left: 28px; bottom: calc(var(--console) + 12px); width: min(400px, calc(100vw - 56px)); height: 80px; display: none; }
 /* color-scheme: without it a dark page gives the frame an opaque white ground that shows at its round corners */
 .player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; color-scheme: normal; }
 body.is-listening .player { display: block; }
-body.is-listening .np { visibility: hidden; }
+body.tray-open .player { visibility: hidden; }
 /* where the console has no room for it (tablet, phone) the switches carry a small play button */
 .play-m { display: none; width: 28px; height: 28px; place-items: center; }
 .play-m::before { content: ""; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
@@ -225,14 +243,7 @@ body.is-playing .play-m::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 1
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .work, .work img, .tray, .row-text, .cursor, body, .console { transition: none !important; animation: none !important; }
-}
-
-/* ---------- narrow desktop (1000–1199): "now playing" is too short a slot for Spotify's bar, which stands above the console ---------- */
-@media (max-width: 1199px) {
-  .player { position: fixed; left: 28px; bottom: calc(var(--console) + 12px); width: min(400px, calc(100vw - 56px)); }
-  body.is-listening .np { visibility: visible; }
-  body.tray-open .player { visibility: hidden; }
+  .work, .work img, .tray, .row-text, .cursor, body, .console, .vinyl .disc { transition: none !important; animation: none !important; }
 }
 
 /* ---------- tablet (768–999): the now-playing line steps aside so the menu and the switches both fit ---------- */
@@ -290,9 +301,7 @@ body.is-playing .play-m::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 1
   .tray-inner { padding: 20px 24px 16px; }
   .row-btn { padding: 7px 0; }
   .panel-foot { padding-top: 12px; }
-  /* a low console cannot hold Spotify's bar: it stands above it, and "now playing" stays */
-  .player { position: fixed; left: 28px; bottom: calc(var(--console) + 12px); width: 400px; }
-  body.is-listening .np { visibility: visible; }
+  .vinyl { width: 40px; height: 40px; }
   .tab { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
   .tab[data-panel="contact"] { padding-top: 9px; padding-bottom: 9px; }
   .tray { height: calc(100dvh - var(--console) - 40px); }

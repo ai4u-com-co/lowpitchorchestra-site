@@ -72,7 +72,7 @@
     });
     document.querySelectorAll('#switch-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     field.querySelectorAll('.work').forEach(a => { const w = WORKS.find(x => x.id === a.dataset.id); if (w) a.setAttribute('aria-label', captionOf(w)); });
-    npPlay.title = t('listen'); npPlayM.setAttribute('aria-label', t('listen'));
+    npPlay.title = t('listen'); [npDisc, npPlayM].forEach(b => b.setAttribute('aria-label', t('listen')));
     setNowPlaying(null);
   }
   document.querySelectorAll('#switch-lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lpo-lang', lang); applyLang(); }));
@@ -173,7 +173,7 @@
     });
   }
   function lit(id, on) { field.querySelectorAll(`.work[data-id="${id}"]`).forEach(el => el.classList.toggle('is-lit', on)); }
-  function setNowPlaying(text) { npText.textContent = text || t('tagline'); }
+  function setNowPlaying(text) { npText.textContent = text || (playing && track ? track : t('tagline')); }
 
   /* ---------- motion: horizontal only. A slow drift, steered by the pointer, dragged by touch ---------- */
   let x = 0;
@@ -290,8 +290,21 @@
      (tablet, phone) it stands just above. ---------- */
   const PLAYLIST = { id: '4hIlTLbfmwyYpECdjMjsuy', name: 'Tesh : All In !!' };
   const player = document.getElementById('player');
-  const npPlay = document.getElementById('np-play'), npPlayM = document.getElementById('np-play-m');
-  let controller = null, asked = false;
+  const npPlay = document.getElementById('np-play'), npPlayM = document.getElementById('np-play-m'), npDisc = document.getElementById('np-disc');
+  let controller = null, asked = false, playing = false, track = '', trackUri = '';
+  const titles = {};
+  // the name of what is playing, asked of Spotify's public oEmbed (it answers any site and needs no key)
+  function nameOf(uri) {
+    if (!uri || uri === trackUri) return; trackUri = uri;
+    if (titles[uri]) { track = titles[uri]; setNowPlaying(null); return; }
+    fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(uri)).then(r => (r.ok ? r.json() : null)).then(d => {
+      if (!d || !d.title) return; titles[uri] = d.title; if (uri === trackUri) { track = d.title; setNowPlaying(null); }
+    }).catch(() => {});
+  }
+  function paintPlaying(on) {
+    if (on === playing) return; playing = on;
+    document.body.classList.toggle('is-playing', on); npDisc.setAttribute('aria-pressed', String(on)); setNowPlaying(null);
+  }
   // without Spotify's script the plain player still works; the visitor presses play inside it
   function plainEmbed() {
     const f = document.createElement('iframe');
@@ -306,7 +319,7 @@
     window.onSpotifyIframeApiReady = api => {
       api.createController(document.getElementById('player-embed'), { uri: 'spotify:playlist:' + PLAYLIST.id, width: '100%', height: 80 }, c => {
         controller = c;
-        c.addListener('playback_update', e => document.body.classList.toggle('is-playing', !e.data.isPaused));
+        c.addListener('playback_update', e => { paintPlaying(!e.data.isPaused); nameOf(e.data.playingURI); });
         c.addListener('ready', () => c.play());
       });
     };
@@ -314,7 +327,7 @@
     s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; s.onerror = plainEmbed;
     document.head.appendChild(s);
   }
-  [npPlay, npPlayM].forEach(b => b.addEventListener('click', listen));
+  [npPlay, npPlayM, npDisc].forEach(b => b.addEventListener('click', listen));
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();
