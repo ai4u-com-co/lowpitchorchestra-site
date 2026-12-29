@@ -63,7 +63,7 @@
 
 <!-- Tray: rises from the console -->
 <!-- Brand: the logo alone, top left. The frieze keeps clear of it. -->
-<a class="brand" href="#" aria-label="Low Pitch Orchestra"><img src="assets/brand/lpo-logo-redrawn-white.png" alt="Low Pitch Orchestra" width="3270" height="1030"></a>
+<a class="brand" href="#" aria-label="Low Pitch Orchestra"><img src="assets/brand/lpo-logo-trim-white.png" alt="Low Pitch Orchestra" width="3030" height="789"></a>
 
 <section class="tray" id="tray" aria-hidden="true">
   <div class="tray-inner">
@@ -129,7 +129,7 @@
       <div class="contact">
         <p><span data-i18n="inquiries"></span><br><a href="mailto:carlos@lowpitchorchestra.com">carlos@lowpitchorchestra.com</a></p>
         <p><span data-i18n="phone"></span><br><a href="tel:+573183138797">+57 318 313 8797</a></p>
-        <p>Instagram<br><a href="https://www.instagram.com/lposound" target="_blank" rel="noopener">@lposound</a></p>
+        <p><span>Instagram</span><br><a href="https://www.instagram.com/lposound" target="_blank" rel="noopener">@lposound</a></p>
         <p class="contact-note" data-i18n="tagline"></p>
       </div>
     </div>
@@ -139,14 +139,20 @@
 
 <!-- Console: the bottom bar -->
 <nav class="console" aria-label="Sections">
-  <p class="np"><span class="np-label" data-i18n="np"></span> <span class="np-text" id="np-text"></span></p>
   <div class="tabs">
     <button type="button" class="tab" data-panel="services" aria-expanded="false" data-i18n="services"></button>
     <button type="button" class="tab" data-panel="clients" aria-expanded="false" data-i18n="clients"></button>
     <button type="button" class="tab" data-panel="about" aria-expanded="false" data-i18n="aboutus"></button>
     <button type="button" class="tab" data-panel="contact" aria-expanded="false" data-i18n="contact"></button>
   </div>
+  <div class="np">
+    <button type="button" class="np-play" id="np-play" aria-pressed="false"><span class="np-icon" aria-hidden="true"></span><span id="np-play-label"></span></button>
+    <span class="np-text" id="np-text"></span>
+  </div>
 </nav>
+
+<!-- The playlist: Spotify's own player, loaded only when the visitor asks to listen -->
+<div class="player" id="player" aria-hidden="true"><div id="player-embed"></div></div>
 
 <div class="cursor" id="cursor" aria-hidden="true"></div>
 

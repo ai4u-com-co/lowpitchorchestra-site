@@ -1,7 +1,8 @@
 /* Low Pitch Orchestra — the frieze.
    Layout: one fixed screen. A horizontal band of photographs and client sleeves drifts sideways
    behind everything, over an out-of-focus garden; a console bar along the
-   bottom (now playing · tabs · switches); panels rise from the console as a tray.
+   bottom (tabs · now playing · switches); panels rise from the console as a tray.
+   Logo, console and panels share one 8-column grid and two type sizes.
    Nothing on this page ever moves or scrolls vertically. */
 
 :root {
@@ -19,11 +20,23 @@
   color-scheme: dark;
 
   --typo: "Jost", "Futura", "Century Gothic", sans-serif;
-  --fs: 13px;
-  --lh: 20px;
-  --console: 88px;   /* a tall bar, the height NNNN gives its header */
+
+  /* The grid. Every text and logo sits on one modular grid: 8 columns (4 on a phone), one margin, one gutter.
+     Left edges land on column lines; heights and spaces are multiples of 4px. */
+  --cols: 8;
+  --m: 40px;    /* outer margin: the air to the left and right of every text, and above the logo */
+  --g: 20px;    /* gutter */
+  --air: 48px;  /* the air above and below the text inside a panel */
+  --col: calc((100vw - 2 * var(--m) - (var(--cols) - 1) * var(--g)) / var(--cols));
+
+  /* Type: one family, two sizes. Small is for labels (set in capitals), medium is for everything read. */
+  --fs-s: 12px;  --lh-s: 16px;
+  --fs-m: 16px;  --lh-m: 24px;
+  --console: 96px;   /* a tall bar, the height NNNN gives its header */
   --ease: cubic-bezier(.65, 0, .35, 1);
 }
+@media (min-width: 1440px) { :root { --m: 48px; --g: 24px; } }
+@media (min-width: 1800px) { :root { --m: 64px; --air: 56px; } }
 :root[data-theme="orange"] {
   /* orange: the chrome takes the accent, the ink is black and the planes turn white.
      The garden keeps its dark veil, so the logo stays white over it. */
@@ -45,7 +58,7 @@ html { overflow: hidden; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; height: 100dvh; overflow: hidden; position: relative;
   background: var(--paper); color: var(--ink);
-  font-family: var(--typo); font-size: var(--fs); line-height: var(--lh); font-weight: 400;
+  font-family: var(--typo); font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 400;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-optical-sizing: auto;
   overscroll-behavior: none;
   transition: background .3s var(--ease), color .3s var(--ease);
@@ -94,105 +107,144 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .work.logo-tile { background: var(--panel-bg); border: 1px solid var(--line); display: grid; place-items: center; transition: background .3s var(--ease); }
 .work.logo-tile span { display: block; width: 72%; aspect-ratio: 3270 / 1030; background: var(--ink); -webkit-mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; mask: url(assets/brand/lpo-logo-redrawn-white.png) center / contain no-repeat; }
 
-/* ---------- brand: the logo alone, top left. No shade, no text; the frieze keeps the top band clear of
+/* ---------- brand: the logo alone, one column wide, on the margin (the file is trimmed to the ink, so the
+   letters themselves touch the column line). The frieze keeps the top band clear of
    photographs (see build() in app.js), so the logo always sits on the garden ---------- */
-.brand { position: fixed; top: 20px; left: 22px; z-index: 5; display: block; width: 150px; }
+.brand { position: fixed; top: var(--m); left: var(--m); z-index: 5; display: block; width: var(--col); }
 .brand img { width: 100%; height: auto; display: block; }
 
-/* ---------- switches ---------- */
-.switches {
-  position: fixed; right: 28px; bottom: 0; height: var(--console); z-index: 9;
-  display: flex; align-items: center; gap: 18px;
-}
-.switch { display: flex; gap: 2px; }
-.switch button {
-  font-size: 12px; line-height: 20px; padding: 2px 7px; color: var(--mute); border-radius: 999px;
-  min-height: 28px; transition: color .2s var(--ease), background .2s var(--ease);
-}
-.switch button:hover { color: var(--ink); }
-.switch button[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); }
-
-/* ---------- console ---------- */
+/* ---------- console: tabs in columns 1–4, now playing in 5–7, switches in 8 ---------- */
 .console {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--console); z-index: 8;
-  background: var(--panel-bg); border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
-  padding: 0 28px;
+  background: var(--panel-bg); box-shadow: inset 0 1px 0 var(--line);
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g);
+  padding: 0 var(--m); align-items: center;
   transition: background .3s var(--ease);
 }
-.np { margin: 0; min-width: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
-.np-label { color: var(--mute); font-size: 11px; letter-spacing: .06em; flex: none; }
-.np-label::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px; }
-.np-text { font-style: italic; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
-.tabs { display: flex; align-items: center; gap: 14px; }
+.tabs { grid-column: 1 / span 4; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: center; }
 .tab {
-  font-size: 13px; line-height: 20px; padding: 12px 14px; min-height: 44px; color: var(--ink);
-  font-weight: 400; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
+  height: 48px; padding: 0; text-align: left; color: var(--ink); white-space: nowrap;
+  font-size: var(--fs-s); line-height: var(--lh-s); letter-spacing: .14em; text-transform: uppercase;
   position: relative; transition: color .2s var(--ease), background .2s var(--ease);
 }
-.tab:hover::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 1px; background: var(--ink);
-}
-.tab[aria-expanded="true"]::after {
-  content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; background: var(--amber);
-}
-/* the last item is a solid block, like the reference's call to action */
-.tab[data-panel="contact"] { background: var(--ink); color: var(--panel-bg); padding: 16px 24px; margin-left: 10px; font-weight: 500; }
+/* the mark of a tab runs the whole width of its column */
+.tab:hover::after, .tab[aria-expanded="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: var(--ink); }
+.tab[aria-expanded="true"]::after { height: 2px; background: var(--amber); }
+/* the last item is a solid block that fills its column, like the reference's call to action */
+.tab[data-panel="contact"] { background: var(--ink); color: var(--panel-bg); padding: 0 16px; font-weight: 500; }
 .tab[data-panel="contact"]::after { display: none; }
 .tab[data-panel="contact"]:hover, .tab[data-panel="contact"][aria-expanded="true"] { background: var(--pop); color: #000; }
+
+/* now playing: the play button on column 5, the line of text on 6–7 */
+.np { grid-column: 5 / span 3; grid-row: 1; min-width: 0; display: grid; grid-template-columns: subgrid; align-items: center; white-space: nowrap; }
+.np-play {
+  grid-column: 1; justify-self: start; height: 48px; display: flex; align-items: center; gap: 8px; text-align: left;
+  font-size: var(--fs-s); line-height: var(--lh-s); letter-spacing: .14em; text-transform: uppercase;
+}
+/* the sign is the first glyph of the line, so it is the sign that sits on the column line. A triangle to play,
+   two bars to pause: the state is told by the shape and by the word, never by colour alone */
+.np-icon { flex: none; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.np-play[aria-pressed="true"] .np-icon { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+.np-play:hover #np-play-label { text-decoration: underline; text-underline-offset: 4px; }
+.np-text { grid-column: 2 / span 2; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- the player: Spotify's bar, standing on columns 5–7 above the console ---------- */
+.player {
+  position: fixed; z-index: 6; height: 80px; bottom: calc(var(--console) + var(--m));
+  left: calc(var(--m) + 4 * (var(--col) + var(--g))); width: calc(3 * var(--col) + 2 * var(--g));
+  visibility: hidden; opacity: 0; translate: 0 8px;
+  transition: opacity .3s var(--ease), translate .3s var(--ease), visibility 0s .3s;
+}
+.player.is-on { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .3s var(--ease), translate .3s var(--ease); }
+/* color-scheme: without it a dark page gives the frame an opaque white ground that shows at its round corners */
+.player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; color-scheme: normal; }
+
+/* ---------- switches: column 8, two lines ---------- */
+.switches {
+  position: fixed; z-index: 9; bottom: 0; height: var(--console);
+  left: calc(var(--m) + 7 * (var(--col) + var(--g))); width: var(--col);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.switch { display: flex; gap: 12px; height: 24px; align-items: center; }
+.switch button {
+  font-size: var(--fs-s); line-height: var(--lh-s); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--mute); min-height: 24px; transition: color .2s var(--ease);
+}
+.switch button:hover { color: var(--ink); }
+/* the active one is told apart by its underline, not only by its tone */
+.switch button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 /* ---------- tray ---------- */
 .tray {
   position: fixed; left: 0; right: 0; bottom: var(--console); z-index: 7;
-  height: min(62dvh, 640px);
-  background: var(--panel-bg); border-top: 1px solid var(--line);
+  height: min(72dvh, 720px);
+  background: var(--panel-bg); box-shadow: inset 0 1px 0 var(--line);
   transform: translate3d(0, calc(100% + var(--console)), 0);
   transition: transform .45s var(--ease), background .3s var(--ease), visibility 0s .45s;
   visibility: hidden;
 }
 .tray.is-open { transform: none; visibility: visible; transition: transform .45s var(--ease), background .3s var(--ease); }
-.tray-inner { height: 100%; max-width: 980px; margin: 0 auto; padding: 16px 20px 20px; overflow: auto; scrollbar-width: thin; }
-.panel { display: none; min-height: 100%; flex-direction: column; }
-.panel.is-on { display: flex; }
+.tray-inner { height: 100%; padding: var(--air) var(--m); overflow: auto; scrollbar-width: none; }
+/* every panel is the same 8 columns as the console beneath it */
+.panel { display: none; min-height: 100%; }
+.panel.is-on {
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--g);
+  grid-template-rows: auto 1fr; align-items: start;
+}
 
-/* rows: services expand, clients light their sleeve on the frieze */
-.rows { list-style: none; margin: 0; padding: 0; }
-.row { border-bottom: 1px solid var(--line); }
-.row:first-child { border-top: 1px solid var(--line); }
-.row-btn { width: 100%; text-align: left; padding: 10px 0 11px; display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
-.row-btn::after { content: "+"; flex: none; color: var(--mute); }
+/* services: the name in columns 1–4, its text in 5–7, the sign in 8 */
+.rows { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: subgrid; }
+.row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; box-shadow: 0 1px 0 var(--line); }
+.row:first-child { box-shadow: 0 1px 0 var(--line), 0 -1px 0 var(--line); }
+.row-btn { grid-column: 1 / -1; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: start; text-align: left; padding: 16px 0; min-height: 56px; }
+.row-btn span { grid-column: 1 / span 4; }
+.row-btn::after { content: "+"; grid-column: -2 / -1; justify-self: end; color: var(--mute); }
 .row.is-open .row-btn::after { content: "–"; }
 .row-btn:hover span { text-decoration: underline; }
-.row-text { margin: 0; max-width: 60ch; font-size: 15px; line-height: 22px; display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease); }
+.row-text {
+  grid-column: 5 / span 3; grid-row: 1; align-self: start; margin: 0; color: var(--mute); pointer-events: none;
+  display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease);
+}
 .row-text > span { display: block; min-height: 0; }
-.row.is-open .row-text { grid-template-rows: 1fr; padding-bottom: 14px; }
-/* clients: a grid of big sleeves */
-.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 18px; }
-.sleeve { display: grid; gap: 8px; font-size: 14px; line-height: 18px; }
+.row.is-open .row-text { grid-template-rows: 1fr; padding: 16px 0; }
+
+/* clients: seven sleeves to a row, one column each; the note takes column 8 */
+.sleeves { grid-column: 1 / span 7; grid-row: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: subgrid; row-gap: 40px; }
+.sleeve { display: grid; gap: 12px; align-content: start; font-size: var(--fs-s); line-height: var(--lh-s); }
 .sleeve img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); transition: transform .35s var(--ease); }
 .sleeve:hover img { transform: scale(1.02); }
 /* on orange a red or orange sleeve would melt into the panel: a hairline keeps its edge */
 :root[data-theme="orange"] .sleeve img { outline: 1px solid rgba(0, 0, 0, .3); outline-offset: -1px; }
 .sleeve:hover span { text-decoration: underline; }
-.row.is-current > .row-btn span::before, .sleeve.is-current span::before {
-  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px;
-}
-.panel-foot { margin: auto 0 0; padding-top: 24px; color: var(--mute); }
+/* the current row or sleeve is marked by weight, so nothing shifts off its column line */
+.row.is-current > .row-btn span, .sleeve.is-current span { font-weight: 500; }
+.sleeve.is-current span { text-decoration: underline; text-underline-offset: 3px; }
+
+.panel-foot { margin: 0; color: var(--mute); }
+.panel[data-panel="services"] .panel-foot { grid-column: 1 / span 3; grid-row: 2; align-self: end; padding-top: 32px; }
+@media (min-width: 1440px) { .panel[data-panel="services"] .panel-foot { grid-column: 1 / span 2; } }
+.panel[data-panel="clients"] .panel-foot { grid-column: 8; grid-row: 1; }
 .panel-foot a {
-  display: inline-block; padding: 13px 22px; background: var(--ink); color: var(--panel-bg);
-  font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  display: block; height: 48px; padding: 16px 16px; background: var(--ink); color: var(--panel-bg);
+  font-size: var(--fs-s); line-height: var(--lh-s); font-weight: 500; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 .panel-foot a:hover { text-decoration: none; background: var(--pop); color: #000; }
-/* about: the statement on the left, the portrait on the right */
-.about { display: grid; grid-template-columns: minmax(0, 64ch) minmax(0, 1fr); gap: 48px; align-items: start; }
-.about-photo { justify-self: end; display: block; width: min(100%, 340px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.about p { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--mute); }
-.about .about-lead { font-size: 21px; line-height: 31px; font-weight: 300; color: var(--ink); margin-bottom: 26px; }
-.about strong { font-weight: 500; font-size: .62em; letter-spacing: .1em; }
-.contact p { margin: 0 0 20px; }
-.contact a { font-size: 16px; }
-.contact-note { color: var(--mute); font-style: italic; font-size: 15px; }
+
+/* about: the statement in columns 1–3, the rest in 4–6, the portrait in 7–8 */
+.about { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
+.about-text { grid-column: 1 / span 6; grid-row: 1; display: grid; grid-template-columns: subgrid; align-items: start; row-gap: 32px; }
+.about-text p { margin: 0; grid-column: 4 / span 3; color: var(--mute); }
+.about-text .about-lead { grid-column: 1 / span 3; grid-row: 1 / span 2; color: var(--ink); }
+.about strong { font-weight: 500; letter-spacing: .04em; }
+.about-photo { grid-column: 7 / span 2; grid-row: 1; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+/* contact: four pairs of columns */
+.contact { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; row-gap: 40px; }
+.contact p { grid-column: span 2; margin: 0; }
+.contact p > span { display: block; color: var(--mute); font-size: var(--fs-s); line-height: var(--lh-m); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.contact br { display: none; }
+.contact-note { color: var(--mute); }
 
 /* ---------- cursor ---------- */
 .cursor {
@@ -207,63 +259,86 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .work, .work img, .tray, .row-text, .cursor, body, .console { transition: none !important; animation: none !important; }
+  .work, .work img, .tray, .row-text, .cursor, body, .console, .player { transition: none !important; animation: none !important; }
 }
 
-/* ---------- tablet (768–999): the now-playing line steps aside so the menu and the switches both fit ---------- */
-@media (max-width: 999px) {
-  .console { grid-template-columns: 1fr; justify-items: start; padding: 0 20px; }
-  .np { display: none; }
-  .switches { right: 20px; gap: 10px; }
-  .tabs { gap: 4px; }
-  .tab { font-size: 12px; letter-spacing: .12em; padding: 12px 9px; }
-  .tab::after { left: 9px !important; right: 9px !important; }
-  .tab[data-panel="contact"] { padding: 14px 18px; margin-left: 8px; }
+/* ---------- below 1280: now playing gives up a column; the switches and the player take it ---------- */
+@media (max-width: 1279px) {
+  .np { grid-column: 5 / span 2; }
+  .np-text { grid-column: 2; }
+  .switches { left: calc(var(--m) + 6 * (var(--col) + var(--g))); width: calc(2 * var(--col) + var(--g)); }
+  .player { width: calc(4 * var(--col) + 3 * var(--g)); }
 }
 
-/* ---------- phone / narrow (<768) ---------- */
+/* ---------- tablet (768–1099): tighter grid, smaller type, no now playing ---------- */
+@media (max-width: 1099px) {
+  :root { --m: 28px; --g: 16px; --air: 40px; --console: 88px; --fs-s: 11px; --fs-m: 15px; }
+  .brand { width: calc(2 * var(--col) + var(--g)); }
+  .np-text { display: none; }
+  .tab, .np-play { letter-spacing: .08em; }
+  .tab[data-panel="contact"] { padding: 0; text-align: center; }
+  .contact p { grid-column: span 4; }
+  .panel[data-panel="services"] .panel-foot { grid-column: 1 / span 4; }
+  .row-btn span { grid-column: 1 / span 3; }
+  .row-text { grid-column: 4 / span 4; }
+  /* eight sleeves to a row, and the note under them */
+  .sleeves { grid-column: 1 / -1; }
+  .panel[data-panel="clients"] .panel-foot { grid-column: 1 / -1; grid-row: 2; padding-top: 32px; }
+}
+
+/* ---------- phone (<768): four columns ---------- */
 @media (max-width: 767px) {
-  :root { --console: 76px; }
+  :root { --cols: 4; --m: 20px; --g: 12px; --air: 32px; --console: 80px; --fs-m: 14px; }
   .work.pop::before { left: -12px; }
-  .brand { top: 14px; left: 16px; width: 118px; }
-  .about { grid-template-columns: 1fr; gap: 14px; }
-  .about-photo { order: -1; justify-self: start; width: 112px; }
-  .about .about-lead { font-size: 17px; line-height: 25px; margin-bottom: 18px; }
-  .about p { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
 
-  /* on a phone the switches sit over the garden, so they carry their own chip of chrome */
+  /* the switches sit over the garden, in columns 3–4, on their own plate of chrome */
   .switches {
-    bottom: auto; top: 10px; right: 12px; height: auto; gap: 8px; z-index: 6;
-    padding: 4px 6px; border-radius: 999px; background: var(--panel-bg); border: 1px solid var(--line);
+    bottom: auto; top: var(--m); height: 32px; z-index: 6;
+    left: calc(var(--m) + 2 * (var(--col) + var(--g))); width: calc(2 * var(--col) + var(--g));
+    flex-direction: row; justify-content: space-between; align-items: center; padding: 0 8px;
+    background: var(--panel-bg); box-shadow: 0 0 0 1px var(--line);
     transition: background .3s var(--ease);
   }
-  .switch button { font-size: 11px; padding: 2px 6px; }
+  .switch { gap: 8px; }
+  .switch button { letter-spacing: .04em; }
 
-  .console { grid-template-columns: 1fr; justify-items: stretch; padding: 0 10px; }
-  .np { display: none; }
-  .tabs { justify-content: space-between; gap: 0; }
-  .tab { flex: 1; text-align: center; min-height: 48px; font-size: 11px; letter-spacing: .1em; padding: 12px 2px; }
-  .tab::after { left: 8px !important; right: 8px !important; }
-  .tab[data-panel="contact"] { padding: 14px 6px; margin-left: 6px; }
+  .tabs { grid-column: 1 / -1; }
+  /* the play button gets a plate of its own under the switches */
+  .np {
+    position: fixed; top: calc(var(--m) + 40px); height: 32px; display: flex; align-items: center; padding: 0 8px;
+    left: calc(var(--m) + 2 * (var(--col) + var(--g))); width: calc(2 * var(--col) + var(--g));
+    background: var(--panel-bg); box-shadow: 0 0 0 1px var(--line); transition: background .3s var(--ease);
+  }
+  .np-play { height: 32px; }
+  .player { left: var(--m); width: calc(100vw - 2 * var(--m)); }
 
-  .tray { height: min(72dvh, calc(100dvh - var(--console) - 64px)); }
-  .tray-inner { padding: 12px 16px 16px; }
-  .sleeves { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; }
-  .sleeve { font-size: 11px; line-height: 14px; gap: 6px; }
-
+  .tray { height: min(78dvh, calc(100dvh - var(--console) - 100px)); }
+  .row-btn span { grid-column: 1 / span 3; }
+  .row-text { grid-column: 1 / -1; grid-row: 2; }
+  .row.is-open .row-text { padding: 0 0 16px; }
+  .panel[data-panel="services"] .panel-foot { grid-column: 1 / -1; }
+  .sleeves { grid-column: 1 / -1; row-gap: 20px; }
+  .sleeve { gap: 8px; }
+  .panel[data-panel="clients"] .panel-foot { grid-column: 1 / -1; grid-row: 2; padding-top: 24px; }
+  .about { row-gap: 24px; }
+  .about-photo { grid-column: 1 / span 2; grid-row: 1; }
+  .about-text { grid-column: 1 / -1; grid-row: 2; row-gap: 16px; }
+  .about-text p, .about-text .about-lead { grid-column: 1 / -1; grid-row: auto; }
+  .contact { row-gap: 24px; }
 }
 
-/* short screens (landscape phones, small laptops) keep the rhythm tight */
+/* ---------- short screens (landscape phones): a low console, and the sleeves on their own 14 tracks ---------- */
 @media (max-height: 560px) {
-  :root { --console: 56px; }
-  .tab { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
-  .tab[data-panel="contact"] { padding-top: 9px; padding-bottom: 9px; }
+  :root { --console: 56px; --air: 16px; --fs-s: 10px; --fs-m: 12px; --lh-m: 16px; }
+  .tab { height: 40px; }
+  .row-btn { min-height: 32px; padding: 8px 0; }
+  .row.is-open .row-text { padding: 8px 0; }
+  .row-text { grid-column: 5 / span 4; }
+  .row-btn::after { display: none; }
+  .panel[data-panel="services"] .panel-foot { display: none; }
   .tray { height: calc(100dvh - var(--console) - 40px); }
-  .sleeves { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; }
-  .sleeve { font-size: 9px; line-height: 12px; gap: 5px; }
-  .about { grid-template-columns: minmax(0, 1fr) 150px; gap: 24px; }
-  .about-photo { order: 0; justify-self: end; width: 150px; }
-  .about-text { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 24px; align-items: start; }
-  .about .about-lead { font-size: 15px; line-height: 21px; grid-row: span 2; margin: 0; }
-  .about p { font-size: 12px; line-height: 17px; margin-bottom: 8px; }
+  .sleeves { grid-column: 1 / -1; grid-template-columns: repeat(14, minmax(0, 1fr)); column-gap: 8px; }
+  .sleeve { gap: 4px; }
+  .about-text, .contact { row-gap: 16px; }
+  .panel[data-panel="clients"] .panel-foot { display: none; }
 }
