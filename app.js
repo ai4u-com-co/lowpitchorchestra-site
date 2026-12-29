@@ -19,10 +19,11 @@
       rest1: 'Our work has earned the trust of leading names across fashion, design, hospitality, and media, bringing together culture, nuance, and sound in perfect harmony.',
       rest2: 'Sonic branding and identity, curated playlists for spaces and brands, music direction for events, music supervision for film, fashion and content, and sound strategy.',
       services: 'Services', clients: 'Clients', aboutus: 'About us', contact: 'Contact',
-      np: 'Now playing', tagline: 'Curated sound. Elevated atmosphere.',
+      np: 'Now playing', listen: 'Listen to the playlist', tagline: 'Curated sound. Elevated atmosphere.',
       dark: 'Black', orange: 'Orange',
       start: 'Start a conversation', sectors: 'Fashion, design, hospitality and media.',
-      'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad',
+      'f.orchid': 'Orchid', 'f.bromeliad': 'Bromeliad', 'f.hibiscus': 'Hibiscus', 'f.hydrangea': 'Hydrangea',
+      'p.turntable': 'Turntable', 'p.tapes': 'Tapes and records', 'p.speaker': 'Loudspeaker', 'p.booth': 'The booth', 'p.console': 'Console',
       's.sonic': 'Sonic Branding & Identity',
       's.sonic.text': 'We collaborate with forward-thinking brands to craft a unique and lasting audio signature. From subtle ambient moods to bold musical statements, our sonic branding is tailored to express your essence across all touchpoints: physical, digital, and experiential.',
       's.consult': 'Creative Consultation & Sound Strategy',
@@ -41,10 +42,11 @@
       rest1: 'Nuestro trabajo se ha ganado la confianza de nombres líderes en moda, diseño, hospitalidad y medios, reuniendo cultura, matiz y sonido en perfecta armonía.',
       rest2: 'Identidad y branding sonoro, playlists curadas para espacios y marcas, dirección musical para eventos, supervisión musical para cine, moda y contenido, y estrategia de sonido.',
       services: 'Servicios', clients: 'Clientes', aboutus: 'Nosotros', contact: 'Contacto',
-      np: 'Suena ahora', tagline: 'Sonido curado. Atmósfera elevada.',
+      np: 'Suena ahora', listen: 'Escuchar la playlist', tagline: 'Sonido curado. Atmósfera elevada.',
       dark: 'Negro', orange: 'Naranja',
       start: 'Empecemos una conversación', sectors: 'Moda, diseño, hospitalidad y medios.',
-      'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia',
+      'f.orchid': 'Orquídea', 'f.bromeliad': 'Bromelia', 'f.hibiscus': 'Hibisco', 'f.hydrangea': 'Hortensia',
+      'p.turntable': 'Tornamesa', 'p.tapes': 'Casetes y discos', 'p.speaker': 'Parlante', 'p.booth': 'La cabina', 'p.console': 'Consola',
       's.sonic': 'Identidad y branding sonoro',
       's.sonic.text': 'Colaboramos con marcas visionarias para crear una firma sonora única y duradera. De atmósferas sutiles a declaraciones musicales contundentes, nuestro branding sonoro se diseña para expresar tu esencia en todos los puntos de contacto: físicos, digitales y experienciales.',
       's.consult': 'Consultoría creativa y estrategia de sonido',
@@ -70,6 +72,7 @@
     });
     document.querySelectorAll('#switch-lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     field.querySelectorAll('.work').forEach(a => { const w = WORKS.find(x => x.id === a.dataset.id); if (w) a.setAttribute('aria-label', captionOf(w)); });
+    npPlay.title = t('listen'); npPlayM.setAttribute('aria-label', t('listen'));
     setNowPlaying(null);
   }
   document.querySelectorAll('#switch-lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; store.set('lpo-lang', lang); applyLang(); }));
@@ -90,25 +93,32 @@
   // ar = width / height; x is a fraction of the band, y a fraction of the free height
   const WORKS = [
     // far layer
-    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .029, y: .60, caption: 'f.bromeliad' },
-    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .34, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
-    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .47, y: .08, caption: 's.playlists' },
-    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .66, y: .72, caption: 'Click Clack Hotel, Bogotá' },
-    { id: 'vanda-leaf', kind: 'photo',  src: 'assets/fl-vanda-white-leaf.jpg', ar: .5625, size: 'm', layer: 0, x: .83, y: .56, caption: 'f.orchid' },
-    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .93, y: .12, caption: 'Paradisco, bar de escucha' },
+    { id: 'bromelia',  kind: 'photo',   src: 'assets/fl-bromelia.jpg', ar: .5625, size: 'm', layer: 0, x: .0193, y: .60, caption: 'f.bromeliad' },
+    { id: 'tokyo',     kind: 'photo',   src: 'assets/ig-tokyo.jpg',    ar: .8,   size: 'm',  layer: 0, x: .2267, y: .08, caption: 'Tokyo Music Bar, Mexico City' },
+    { id: 'playlists', kind: 'service', src: 'assets/w-playlists.jpg', ar: 1.33, size: 'l',  layer: 0, x: .3133, y: .08, caption: 's.playlists' },
+    { id: 'crowd',     kind: 'photo',   src: 'assets/ig-crowd.jpg',    ar: 1,    size: 'xs', layer: 0, x: .44, y: .72, caption: 'Click Clack Hotel, Bogotá' },
+    { id: 'paradisco', kind: 'photo',   src: 'assets/ig-paradisco.jpg', ar: .8,  size: 's',  layer: 0, x: .62, y: .12, caption: 'Paradisco, bar de escucha' },
+    { id: 'console',   kind: 'photo',   src: 'assets/ph-console.jpg', ar: .5625, size: 'm', layer: 0, x: .685, y: .08, caption: 'p.console' },
+    { id: 'booth',     kind: 'photo',   src: 'assets/ph-booth.jpg', ar: .5627, size: 'l', layer: 0, x: .835, y: .46, caption: 'p.booth' },
+    { id: 'hydrangea', kind: 'photo',   src: 'assets/fl-hydrangea.jpg', ar: .5616, size: 'm', layer: 0, x: .93, y: .10, caption: 'f.hydrangea' },
     // middle layer
-    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .087, y: .16, pop: true, caption: 's.sonic' },
-    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .2315, y: .30, caption: 'f.orchid' },
-    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .50, y: .52, caption: 's.events' },
-    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .73, y: .42, caption: 'f.orchid' },
+    { id: 'sonic',     kind: 'service', src: 'assets/w-sonic.jpg',     ar: .75,  size: 'xl', layer: 1, x: .058, y: .16, pop: true, caption: 's.sonic' },
+    { id: 'cattleya',  kind: 'photo',   src: 'assets/fl-cattleya.jpg', ar: .5625, size: 'xl', layer: 1, x: .1543, y: .30, caption: 'f.orchid' },
+    { id: 'events',    kind: 'service', src: 'assets/w-events.jpg',    ar: .667, size: 'l',  layer: 1, x: .3333, y: .52, caption: 's.events' },
+    { id: 'vanda-white', kind: 'photo', src: 'assets/fl-vanda-white.jpg', ar: .5625, size: 'l', layer: 1, x: .4867, y: .42, caption: 'f.orchid' },
+    { id: 'turntable', kind: 'photo',   src: 'assets/ph-turntable.jpg', ar: .5627, size: 'xl', layer: 1, x: .725, y: .20, caption: 'p.turntable' },
+    { id: 'speaker',   kind: 'photo',   src: 'assets/ph-speaker.jpg', ar: .75, size: 'xl', layer: 1, x: .865, y: .28, caption: 'p.speaker' },
     // near layer
-    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .185, y: .70, caption: 's.supervision' },
-    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .333, y: .66, caption: 'Bambino, Paris' },
-    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .39, y: .30, caption: 'f.orchid' },
-    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .52, y: .08, pop: true, caption: 's.consult' },
-    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .68, y: .28, caption: 'Boavista Social Club, Lisbon' },
-    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .86, y: .30, caption: 'Super Rayo' },
-    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .96, y: .12, caption: 'about' },
+    { id: 'supervision', kind: 'service', src: 'assets/w-supervision.jpg', ar: .75, size: 'm', layer: 2, x: .1233, y: .70, caption: 's.supervision' },
+    { id: 'bambino',   kind: 'photo',   src: 'assets/ig-bambino.jpg',  ar: .8,   size: 'm',  layer: 2, x: .222, y: .66, caption: 'Bambino, Paris' },
+    { id: 'vanda-purple', kind: 'photo', src: 'assets/fl-vanda-purple.jpg', ar: .5625, size: 'l', layer: 2, x: .26, y: .30, caption: 'f.orchid' },
+    { id: 'consult',   kind: 'service', src: 'assets/w-consult.jpg',   ar: .75,  size: 'xl', layer: 2, x: .3467, y: .08, pop: true, caption: 's.consult' },
+    { id: 'boavista',  kind: 'photo',   src: 'assets/ig-boavista.jpg', ar: .8,   size: 'xl', layer: 2, x: .4533, y: .28, caption: 'Boavista Social Club, Lisbon' },
+    { id: 'super-rayo', kind: 'photo',  src: 'assets/ig-super-rayo.jpg', ar: .8, size: 'l',  layer: 2, x: .5733, y: .30, caption: 'Super Rayo' },
+    { id: 'about-b',   kind: 'about',   src: 'assets/w-about.jpg',     ar: .75,  size: 's',  layer: 2, x: .64, y: .12, caption: 'about' },
+    { id: 'hibiscus-red', kind: 'photo', src: 'assets/fl-hibiscus-red.jpg', ar: .5616, size: 'm', layer: 2, x: .70, y: .66, caption: 'f.hibiscus' },
+    { id: 'hibiscus-orange', kind: 'photo', src: 'assets/fl-hibiscus-orange.jpg', ar: .5616, size: 'l', layer: 2, x: .79, y: .50, caption: 'f.hibiscus' },
+    { id: 'tapes',     kind: 'photo',   src: 'assets/ph-tapes.jpg', ar: .5627, size: 'l', layer: 2, x: .955, y: .12, caption: 'p.tapes' },
   ];
   const captionOf = w => (I18N.en[w.caption] ? t(w.caption) : w.caption);
 
@@ -116,9 +126,9 @@
   function metrics() {
     const w = window.innerWidth, h = field.clientHeight;
     FH = h;
-    TW = phone() ? Math.max(2000, w * 4.6) : Math.max(3300, w * 2.4);
+    TW = phone() ? Math.max(3600, w * 8.3) : Math.max(6600, w * 4.8);
     // the unit is a share of the free height, so the whole scale fits above the console on any screen
-    const unit = h * (phone() ? 0.12 : 0.15);
+    const unit = h * (phone() ? 0.145 : 0.20);
     const out = {}; for (const k in SCALE) out[k] = Math.round(unit * SCALE[k]); return out;   // heights, px
   }
   function build() {
@@ -274,6 +284,37 @@
     else if (w.kind === 'client') { openPanel('clients'); clientRows.forEach(c => c.classList.toggle('is-current', c.dataset.id === w.id)); }
     else if (w.kind === 'about') { openPanel('about'); }
   }
+
+  /* ---------- the playlist. Spotify's player is fetched only when the visitor asks to listen: until then the page
+     calls no one. It takes the place of "now playing" in the console; where the console has no room for it
+     (tablet, phone) it stands just above. ---------- */
+  const PLAYLIST = { id: '4hIlTLbfmwyYpECdjMjsuy', name: 'Tesh : All In !!' };
+  const player = document.getElementById('player');
+  const npPlay = document.getElementById('np-play'), npPlayM = document.getElementById('np-play-m');
+  let controller = null, asked = false;
+  // without Spotify's script the plain player still works; the visitor presses play inside it
+  function plainEmbed() {
+    const f = document.createElement('iframe');
+    f.src = 'https://open.spotify.com/embed/playlist/' + PLAYLIST.id; f.title = PLAYLIST.name;
+    f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    player.textContent = ''; player.appendChild(f);
+  }
+  function listen() {
+    if (controller) { controller.togglePlay(); return; }
+    if (asked) return; asked = true;
+    document.body.classList.add('is-listening');
+    window.onSpotifyIframeApiReady = api => {
+      api.createController(document.getElementById('player-embed'), { uri: 'spotify:playlist:' + PLAYLIST.id, width: '100%', height: 80 }, c => {
+        controller = c;
+        c.addListener('playback_update', e => document.body.classList.toggle('is-playing', !e.data.isPaused));
+        c.addListener('ready', () => c.play());
+      });
+    };
+    const s = document.createElement('script');
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.async = true; s.onerror = plainEmbed;
+    document.head.appendChild(s);
+  }
+  [npPlay, npPlayM].forEach(b => b.addEventListener('click', listen));
 
   /* ---------- boot ---------- */
   build(); render(); applyLang();

@@ -59,6 +59,7 @@
   <div class="switch" id="switch-theme">
     <button type="button" data-theme="dark" aria-pressed="false" data-i18n="dark"></button><button type="button" data-theme="orange" aria-pressed="false" data-i18n="orange"></button>
   </div>
+  <button type="button" class="play-m" id="np-play-m" aria-label="Listen"></button>
 </div>
 
 <!-- Tray: rises from the console -->
@@ -129,7 +130,7 @@
       <div class="contact">
         <p><span data-i18n="inquiries"></span><br><a href="mailto:carlos@lowpitchorchestra.com">carlos@lowpitchorchestra.com</a></p>
         <p><span data-i18n="phone"></span><br><a href="tel:+573183138797">+57 318 313 8797</a></p>
-        <p>Instagram<br><a href="https://www.instagram.com/lposound" target="_blank" rel="noopener">@lposound</a></p>
+        <p><span>Instagram</span><br><a href="https://www.instagram.com/lposound" target="_blank" rel="noopener">@lposound</a></p>
         <p class="contact-note" data-i18n="tagline"></p>
       </div>
     </div>
@@ -139,7 +140,9 @@
 
 <!-- Console: the bottom bar -->
 <nav class="console" aria-label="Sections">
-  <p class="np"><span class="np-label" data-i18n="np"></span> <span class="np-text" id="np-text"></span></p>
+  <p class="np"><button type="button" class="np-label" id="np-play" data-i18n="np"></button> <span class="np-text" id="np-text"></span></p>
+  <!-- The playlist: Spotify's own player, fetched only when the visitor asks to listen -->
+  <div class="player" id="player"><div id="player-embed"></div></div>
   <div class="tabs">
     <button type="button" class="tab" data-panel="services" aria-expanded="false" data-i18n="services"></button>
     <button type="button" class="tab" data-panel="clients" aria-expanded="false" data-i18n="clients"></button>

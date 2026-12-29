@@ -1,7 +1,8 @@
 /* Low Pitch Orchestra — the frieze.
    Layout: one fixed screen. A horizontal band of photographs and client sleeves drifts sideways
    behind everything, over an out-of-focus garden; a console bar along the
-   bottom (now playing · tabs · switches); panels rise from the console as a tray.
+   bottom (now playing and the playlist · tabs · switches); panels rise from the console as a tray.
+   One family and two sizes of type throughout.
    Nothing on this page ever moves or scrolls vertically. */
 
 :root {
@@ -19,8 +20,9 @@
   color-scheme: dark;
 
   --typo: "Jost", "Futura", "Century Gothic", sans-serif;
-  --fs: 13px;
-  --lh: 20px;
+  /* one family, two sizes: small for labels, medium for everything that is read. No italics, no in-betweens. */
+  --fs-s: 13px;  --lh-s: 20px;
+  --fs-m: 15px;  --lh-m: 24px;
   --console: 88px;   /* a tall bar, the height NNNN gives its header */
   --ease: cubic-bezier(.65, 0, .35, 1);
 }
@@ -45,7 +47,7 @@ html { overflow: hidden; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; height: 100dvh; overflow: hidden; position: relative;
   background: var(--paper); color: var(--ink);
-  font-family: var(--typo); font-size: var(--fs); line-height: var(--lh); font-weight: 400;
+  font-family: var(--typo); font-size: var(--fs-m); line-height: var(--lh-m); font-weight: 400;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; font-optical-sizing: auto;
   overscroll-behavior: none;
   transition: background .3s var(--ease), color .3s var(--ease);
@@ -106,7 +108,7 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 }
 .switch { display: flex; gap: 2px; }
 .switch button {
-  font-size: 12px; line-height: 20px; padding: 2px 7px; color: var(--mute); border-radius: 999px;
+  font-size: var(--fs-s); line-height: 20px; padding: 2px 7px; color: var(--mute); border-radius: 999px;
   min-height: 28px; transition: color .2s var(--ease), background .2s var(--ease);
 }
 .switch button:hover { color: var(--ink); }
@@ -120,13 +122,25 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   padding: 0 28px;
   transition: background .3s var(--ease);
 }
-.np { margin: 0; min-width: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
-.np-label { color: var(--mute); font-size: 11px; letter-spacing: .06em; flex: none; }
-.np-label::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px; }
-.np-text { font-style: italic; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
-.tabs { display: flex; align-items: center; gap: 14px; }
+.np { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
+/* "now playing" is the play button: the mark that was a dot is a triangle, and it starts the playlist */
+.np-label { color: var(--mute); font-size: var(--fs-s); letter-spacing: .06em; flex: none; transition: color .2s var(--ease); }
+.np-label::before { content: ""; display: inline-block; width: 8px; height: 10px; background: var(--amber); clip-path: polygon(0 0, 100% 50%, 0 100%); margin-right: 8px; }
+.np-label:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.np-text { overflow: hidden; text-overflow: ellipsis; }
+/* the playlist: Spotify's own bar. It sits inside the console, where "now playing" was, once the visitor asks for it */
+.player { grid-column: 1; grid-row: 1; justify-self: start; width: min(100%, 400px); height: 80px; display: none; }
+/* color-scheme: without it a dark page gives the frame an opaque white ground that shows at its round corners */
+.player iframe { display: block; width: 100%; height: 100%; border: 0; border-radius: 12px; color-scheme: normal; }
+body.is-listening .player { display: block; }
+body.is-listening .np { visibility: hidden; }
+/* where the console has no room for it (tablet, phone) the switches carry a small play button */
+.play-m { display: none; width: 28px; height: 28px; place-items: center; }
+.play-m::before { content: ""; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+body.is-playing .play-m::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+.tabs { grid-column: 2; grid-row: 1; display: flex; align-items: center; gap: 14px; }
 .tab {
-  font-size: 13px; line-height: 20px; padding: 12px 14px; min-height: 44px; color: var(--ink);
+  font-size: var(--fs-s); line-height: 20px; padding: 12px 14px; min-height: 44px; color: var(--ink);
   font-weight: 400; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap;
   position: relative; transition: color .2s var(--ease), background .2s var(--ease);
 }
@@ -144,14 +158,15 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 /* ---------- tray ---------- */
 .tray {
   position: fixed; left: 0; right: 0; bottom: var(--console); z-index: 7;
-  height: min(62dvh, 640px);
+  height: min(72dvh, 720px);
   background: var(--panel-bg); border-top: 1px solid var(--line);
   transform: translate3d(0, calc(100% + var(--console)), 0);
   transition: transform .45s var(--ease), background .3s var(--ease), visibility 0s .45s;
   visibility: hidden;
 }
 .tray.is-open { transform: none; visibility: visible; transition: transform .45s var(--ease), background .3s var(--ease); }
-.tray-inner { height: 100%; max-width: 980px; margin: 0 auto; padding: 16px 20px 20px; overflow: auto; scrollbar-width: thin; }
+/* the panels breathe: air above, below and to the left of the text, and one left edge for all four */
+.tray-inner { height: 100%; max-width: 1020px; margin: 0 auto; padding: 64px 40px 32px; overflow: auto; scrollbar-width: none; }
 .panel { display: none; min-height: 100%; flex-direction: column; }
 .panel.is-on { display: flex; }
 
@@ -159,40 +174,43 @@ body.tray-open .work.is-lit img { transform: scale(1); }
 .rows { list-style: none; margin: 0; padding: 0; }
 .row { border-bottom: 1px solid var(--line); }
 .row:first-child { border-top: 1px solid var(--line); }
-.row-btn { width: 100%; text-align: left; padding: 10px 0 11px; display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
+.row-btn { width: 100%; text-align: left; padding: 12px 0; display: flex; justify-content: space-between; gap: 16px; }
 .row-btn::after { content: "+"; flex: none; color: var(--mute); }
 .row.is-open .row-btn::after { content: "–"; }
 .row-btn:hover span { text-decoration: underline; }
-.row-text { margin: 0; max-width: 60ch; font-size: 15px; line-height: 22px; display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease); }
+.row-text { margin: 0; max-width: 72ch; color: var(--mute); display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows .3s var(--ease), padding .3s var(--ease); }
 .row-text > span { display: block; min-height: 0; }
-.row.is-open .row-text { grid-template-rows: 1fr; padding-bottom: 14px; }
+.row.is-open .row-text { grid-template-rows: 1fr; padding-bottom: 16px; }
 /* clients: a grid of big sleeves */
-.sleeves { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 18px; }
-.sleeve { display: grid; gap: 8px; font-size: 14px; line-height: 18px; }
+.sleeves { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 18px; }
+.sleeve { display: grid; gap: 8px; align-content: start; font-size: var(--fs-s); line-height: 18px; }
 .sleeve img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper); transition: transform .35s var(--ease); }
 .sleeve:hover img { transform: scale(1.02); }
 /* on orange a red or orange sleeve would melt into the panel: a hairline keeps its edge */
 :root[data-theme="orange"] .sleeve img { outline: 1px solid rgba(0, 0, 0, .3); outline-offset: -1px; }
 .sleeve:hover span { text-decoration: underline; }
-.row.is-current > .row-btn span::before, .sleeve.is-current span::before {
-  content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-right: 8px; vertical-align: 1px;
-}
-.panel-foot { margin: auto 0 0; padding-top: 24px; color: var(--mute); }
+/* the current row or sleeve is told by its weight and its underline, so nothing steps off the left edge */
+.row.is-current > .row-btn span, .sleeve.is-current span { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.panel-foot { margin: auto 0 0; padding-top: 24px; color: var(--mute); font-size: var(--fs-s); line-height: var(--lh-s); }
 .panel-foot a {
   display: inline-block; padding: 13px 22px; background: var(--ink); color: var(--panel-bg);
-  font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  font-size: var(--fs-s); font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
   transition: background .3s var(--ease), color .3s var(--ease);
 }
 .panel-foot a:hover { text-decoration: none; background: var(--pop); color: #000; }
-/* about: the statement on the left, the portrait on the right */
+/* about: the statement on the left, the portrait on the right; one size of type, the lead told apart by its ink */
 .about { display: grid; grid-template-columns: minmax(0, 64ch) minmax(0, 1fr); gap: 48px; align-items: start; }
-.about-photo { justify-self: end; display: block; width: min(100%, 340px); height: auto; aspect-ratio: 1; object-fit: cover; }
-.about p { margin: 0 0 18px; font-size: 15px; line-height: 23px; color: var(--mute); }
-.about .about-lead { font-size: 21px; line-height: 31px; font-weight: 300; color: var(--ink); margin-bottom: 26px; }
-.about strong { font-weight: 500; font-size: .62em; letter-spacing: .1em; }
-.contact p { margin: 0 0 20px; }
-.contact a { font-size: 16px; }
-.contact-note { color: var(--mute); font-style: italic; font-size: 15px; }
+.about-photo { justify-self: end; display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; object-fit: cover; }
+.about p { margin: 0 0 20px; color: var(--mute); }
+.about p:last-child { margin-bottom: 0; }
+.about .about-lead { color: var(--ink); }
+.about strong { font-weight: 500; letter-spacing: .04em; }
+/* contact: three columns on one line, each a small label over its value; the tagline under them */
+.contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; align-items: start; }
+.contact p { margin: 0; }
+.contact p > span { display: block; color: var(--mute); font-size: var(--fs-s); line-height: var(--lh-s); margin-bottom: 4px; }
+.contact br { display: none; }
+.contact-note { grid-column: 1 / -1; color: var(--mute); }
 
 /* ---------- cursor ---------- */
 .cursor {
@@ -210,26 +228,38 @@ body.tray-open .work.is-lit img { transform: scale(1); }
   .work, .work img, .tray, .row-text, .cursor, body, .console { transition: none !important; animation: none !important; }
 }
 
+/* ---------- narrow desktop (1000–1199): "now playing" is too short a slot for Spotify's bar, which stands above the console ---------- */
+@media (max-width: 1199px) {
+  .player { position: fixed; left: 28px; bottom: calc(var(--console) + 12px); width: min(400px, calc(100vw - 56px)); }
+  body.is-listening .np { visibility: visible; }
+  body.tray-open .player { visibility: hidden; }
+}
+
 /* ---------- tablet (768–999): the now-playing line steps aside so the menu and the switches both fit ---------- */
 @media (max-width: 999px) {
+  :root { --fs-s: 12px; }
   .console { grid-template-columns: 1fr; justify-items: start; padding: 0 20px; }
   .np { display: none; }
   .switches { right: 20px; gap: 10px; }
-  .tabs { gap: 4px; }
-  .tab { font-size: 12px; letter-spacing: .12em; padding: 12px 9px; }
+  .tabs { grid-column: 1; gap: 4px; }
+  .tab { letter-spacing: .12em; padding: 12px 9px; }
+  /* no room in the console: the play button joins the switches, and Spotify's bar stands just above the console */
+  .play-m { display: grid; }
+  .player { left: 20px; width: min(400px, calc(100vw - 40px)); }
   .tab::after { left: 9px !important; right: 9px !important; }
   .tab[data-panel="contact"] { padding: 14px 18px; margin-left: 8px; }
 }
 
 /* ---------- phone / narrow (<768) ---------- */
 @media (max-width: 767px) {
-  :root { --console: 76px; }
+  :root { --console: 76px; --fs-s: 11px; --fs-m: 14px; --lh-m: 22px; }
   .work.pop::before { left: -12px; }
   .brand { top: 14px; left: 16px; width: 118px; }
-  .about { grid-template-columns: 1fr; gap: 14px; }
+  .about { grid-template-columns: 1fr; gap: 16px; }
   .about-photo { order: -1; justify-self: start; width: 112px; }
-  .about .about-lead { font-size: 17px; line-height: 25px; margin-bottom: 18px; }
-  .about p { font-size: 14px; line-height: 21px; margin-bottom: 12px; }
+  .about p { margin-bottom: 12px; }
+  .contact { grid-template-columns: 1fr; gap: 20px; }
+  .player { left: 12px; width: calc(100vw - 24px); }
 
   /* on a phone the switches sit over the garden, so they carry their own chip of chrome */
   .switches {
@@ -237,33 +267,41 @@ body.tray-open .work.is-lit img { transform: scale(1); }
     padding: 4px 6px; border-radius: 999px; background: var(--panel-bg); border: 1px solid var(--line);
     transition: background .3s var(--ease);
   }
-  .switch button { font-size: 11px; padding: 2px 6px; }
+  .switch button { padding: 2px 6px; }
+  .play-m { width: 24px; height: 24px; }
 
   .console { grid-template-columns: 1fr; justify-items: stretch; padding: 0 10px; }
   .np { display: none; }
   .tabs { justify-content: space-between; gap: 0; }
-  .tab { flex: 1; text-align: center; min-height: 48px; font-size: 11px; letter-spacing: .1em; padding: 12px 2px; }
+  .tab { flex: 1; text-align: center; min-height: 48px; letter-spacing: .1em; padding: 12px 2px; }
   .tab::after { left: 8px !important; right: 8px !important; }
   .tab[data-panel="contact"] { padding: 14px 6px; margin-left: 6px; }
 
   .tray { height: min(72dvh, calc(100dvh - var(--console) - 64px)); }
-  .tray-inner { padding: 12px 16px 16px; }
+  .tray-inner { padding: 40px 20px 20px; }
   .sleeves { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 8px; }
-  .sleeve { font-size: 11px; line-height: 14px; gap: 6px; }
+  .sleeve { line-height: 14px; gap: 6px; }
 
 }
 
 /* short screens (landscape phones, small laptops) keep the rhythm tight */
 @media (max-height: 560px) {
-  :root { --console: 56px; }
+  :root { --console: 56px; --fs-m: 12px; --lh-m: 17px; }
+  .tray-inner { padding: 20px 24px 16px; }
+  .row-btn { padding: 7px 0; }
+  .panel-foot { padding-top: 12px; }
+  /* a low console cannot hold Spotify's bar: it stands above it, and "now playing" stays */
+  .player { position: fixed; left: 28px; bottom: calc(var(--console) + 12px); width: 400px; }
+  body.is-listening .np { visibility: visible; }
   .tab { min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
   .tab[data-panel="contact"] { padding-top: 9px; padding-bottom: 9px; }
   .tray { height: calc(100dvh - var(--console) - 40px); }
   .sleeves { grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 8px; }
-  .sleeve { font-size: 9px; line-height: 12px; gap: 5px; }
+  .sleeve { line-height: 12px; gap: 5px; }
   .about { grid-template-columns: minmax(0, 1fr) 150px; gap: 24px; }
   .about-photo { order: 0; justify-self: end; width: 150px; }
   .about-text { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0 24px; align-items: start; }
-  .about .about-lead { font-size: 15px; line-height: 21px; grid-row: span 2; margin: 0; }
-  .about p { font-size: 12px; line-height: 17px; margin-bottom: 8px; }
+  .about .about-lead { grid-row: span 2; margin: 0; }
+  .about p { margin-bottom: 8px; }
+  .contact { gap: 12px 24px; }
 }
