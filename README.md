@@ -25,6 +25,10 @@ entre una y otra no cambia nunca (cada capa se mueve a su velocidad) y ninguna f
 iguales, un séptimo de la banda entre centros, una arriba y otra abajo (`cx` en `WORKS`). Las fotos ocupan
 las otras dos capas.
 
+**Dominio.** El sitio se sirve en `https://lowpitchorchestra.com/` desde GitHub Pages (`main`). El dominio
+se configura en Settings → Pages, no con un archivo `CNAME` puesto a mano: si el dominio queda puesto antes de
+que el DNS apunte a GitHub, `github.io` redirige al sitio anterior y el nuevo deja de verse.
+
 **Al compartir el enlace** (WhatsApp y demás) sale `assets/brand/og-cover-orange.jpg`: el logo negro sobre
 el naranja `#f53502`, 1200×630. `assets/brand/lpo-logo-on-orange.png` es el mismo logo en cuadrado, para usar suelto.
 
